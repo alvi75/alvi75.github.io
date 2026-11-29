@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <style>
+    body { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%) !important; color: #e8e8e8 !important; }
+    #navbar { background: rgba(20, 20, 20, 0.95) !important; backdrop-filter: blur(10px) !important; border-bottom: 1px solid rgba(251, 191, 36, 0.1) !important; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important; }
+    .nav-link, .navbar .nav-link { color: #fbbf24 !important; transition: all 0.3s ease !important; }
+    .nav-link:hover { color: hsl(46, 97%, 65%) !important; }
+    .nav-link.active, .nav-item.navbar-active .nav-link { color: #fcd34d !important; font-weight: 700 !important; }
+    a { color: #fbbf24 !important; }
+    a:hover { color: #fcd34d !important; }
+    h1, h2, h3, h4, h5, h6 { color: #ffffff !important; font-weight: 700 !important; }
+    .navbar-brand.title { color: #fbbf24 !important; font-weight: 400 !important; }
+    .navbar-brand.title .font-weight-bold { color: #fbbf24 !important; font-weight: 700 !important; }
+
+    /* Article Layout */
+    .article-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .article-header {
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.15);
+    }
+
+    .article-header h1 {
+      font-family: 'Roboto Slab', serif !important;
+      font-size: 2.2rem !important;
+      line-height: 1.25 !important;
+      margin-bottom: 12px !important;
+    }
+
+    .article-subtitle {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.05rem;
+      color: #aaa !important;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .article-meta {
+      font-size: 0.85rem;
+      color: #777 !important;
+      font-weight: 400;
+    }
+
+    /* Serif reading font for body text */
+    .article-body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #d4d4d4 !important;
+    }
+
+    .article-body h2 {
+      font-family: 'Roboto Slab', serif !important;
+      font-size: 1.55rem !important;
+      margin-top: 48px !important;
+      margin-bottom: 20px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+    }
+
+    .article-body p {
+      margin-bottom: 1.2em;
+      color: #d4d4d4 !important;
+    }
+
+    .article-body ul, .article-body ol {
+      margin-bottom: 1.2em;
+      padding-left: 1.5em;
+    }
+
+    .article-body li {
+      margin-bottom: 0.4em;
+      color: #d4d4d4 !important;
+    }
+
+    .article-body strong {
+      color: #ffffff !important;
+    }
+
+    /* Code blocks */
+    .article-body pre {
+      background: rgba(15, 15, 15, 0.9) !important;
+      border: 1px solid rgba(251, 191, 36, 0.1);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .article-body pre code {
+      font-family: 'Source Code Pro', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      color: #d4d4d4 !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    .article-body code {
+      font-family: 'Source Code Pro', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(30, 30, 30, 0.8) !important;
+      color: #fbbf24 !important;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid rgba(251, 191, 36, 0.1) !important;
+    }
+
+    /* Inline code example blocks (non-highlighted) */
+    .code-example {
+      background: rgba(15, 15, 15, 0.9) !important;
+      border: 1px solid rgba(251, 191, 36, 0.1);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+      font-family: 'Source Code Pro', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #d4d4d4 !important;
+      white-space: pre;
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout-label {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .callout-insight {
+      background: rgba(59, 130, 246, 0.08) !important;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-left: 3px solid #3b82f6;
+    }
+
+    .callout-insight .callout-label {
+      color: #3b82f6 !important;
+    }
+
+    .callout-warning {
+      background: rgba(245, 158, 11, 0.08) !important;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-left: 3px solid #f59e0b;
+    }
+
+    .callout-warning .callout-label {
+      color: #f59e0b !important;
+    }
+
+    .callout-detail {
+      background: rgba(147, 51, 234, 0.08) !important;
+      border: 1px solid rgba(147, 51, 234, 0.25);
+      border-left: 3px solid #9333ea;
+    }
+
+    .callout-detail .callout-label {
+      color: #9333ea !important;
+    }
+
+    .callout-critical {
+      background: rgba(239, 68, 68, 0.08) !important;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-left: 3px solid #ef4444;
+    }
+
+    .callout-critical .callout-label {
+      color: #ef4444 !important;
+    }
+
+    /* Table of Contents */
+    .toc {
+      background: rgba(30, 30, 30, 0.6) !important;
+      border: 1px solid rgba(251, 191, 36, 0.15);
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin: 0 0 40px 0;
+    }
+
+    .toc h3 {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 0.9rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fbbf24 !important;
+      margin-bottom: 12px !important;
+    }
+
+    .toc ol {
+      padding-left: 1.2em;
+      margin-bottom: 0;
+    }
+
+    .toc li {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #aaa !important;
+    }
+
+    .toc a {
+      color: #d4d4d4 !important;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: #fbbf24 !important;
+    }
+
+    /* Table */
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .article-body th {
+      background: rgba(30, 30, 30, 0.8) !important;
+      color: #fbbf24 !important;
+      font-weight: 600;
+      padding: 8px 12px;
+      border: 1px solid rgba(251, 191, 36, 0.15);
+      text-align: left;
+    }
+
+    .article-body td {
+      padding: 8px 12px;
+      border: 1px solid rgba(251, 191, 36, 0.1);
+      color: #d4d4d4 !important;
+    }
+
+    .article-body tr:nth-child(even) td {
+      background: rgba(25, 25, 25, 0.5) !important;
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+    }
+  </style>
+  <style>
+    /* layout: article plus a sticky contents list on wide screens */
+    .side-toc { display: none; }
+    @media (min-width: 1200px) {
+      .content { max-width: 1044px !important; }
+      .post-layout {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 760px);
+        gap: 44px;
+        max-width: 1014px;
+        margin: 0 auto;
+      }
+      .post-layout .article-container { margin: 0; }
+      .side-toc {
+        display: block;
+        position: sticky;
+        top: 84px;
+        align-self: start;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+        padding: 46px 4px 24px 0;
+        scrollbar-width: thin;
+      }
+    }
+    .side-toc-title {
+      font: 700 0.72rem 'Roboto', sans-serif;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+    .side-toc ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid rgba(251, 191, 36, 0.15); }
+    .side-toc li a {
+      display: block;
+      padding: 3px 0 3px 12px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      font: 0.78rem/1.4 'Roboto', sans-serif;
+      color: #8f8f8f !important;
+      text-decoration: none;
+    }
+    .side-toc li a:hover { color: #fcd34d !important; }
+    .side-toc li a.is-current { color: #fbbf24 !important; border-left-color: #fbbf24; }
+
+    .article-container { overflow-wrap: break-word; }
+    .article-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .article-tags .tag {
+      font: 0.72rem 'Roboto', sans-serif;
+      color: #a8a8a8;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 3px;
+      padding: 1px 7px;
+    }
+    .living-note p { color: #c3c2b7 !important; font-size: 0.95rem; margin-bottom: 10px; }
+
+    /* headings */
+    .article-body h3 {
+      font-family: 'Roboto Slab', serif !important;
+      font-size: 1.2rem !important;
+      margin-top: 34px !important;
+      margin-bottom: 14px !important;
+    }
+    .article-body h2, .article-body h3 { scroll-margin-top: 84px; }
+    .heading-anchor {
+      margin-left: 0.4em;
+      font-weight: 400;
+      text-decoration: none !important;
+      color: rgba(251, 191, 36, 0.7) !important;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .heading-anchor::after { content: "#"; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    @media (hover: none) { .heading-anchor { opacity: 0.45; } }
+
+    /* the in-post Contents list */
+    .article-body .toc { margin: 28px 0 40px; }
+    .article-body .toc h2 {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 0.9rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fbbf24 !important;
+      margin: 0 0 12px !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+    .article-body .toc ol { padding-left: 1.5em; }
+
+    /* code and text diagrams: never wrap, scroll inside their own box */
+    .article-body pre { max-width: 100%; }
+    .article-body pre code { white-space: pre; word-break: normal; overflow-wrap: normal; }
+    .article-body pre.diagram { line-height: 1.25; font-size: 0.8rem; }
+    .article-body pre.diagram code {
+      font-family: Menlo, 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+      color: #d4d4d4 !important;
+    }
+    .article-body pre:focus-visible, .table-wrap:focus-visible { outline: 2px solid rgba(251, 191, 36, 0.6); outline-offset: 2px; }
+
+    /* tables scroll inside their own box */
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    .table-wrap table { margin: 0 !important; }
+    .table-wrap.is-wide table { min-width: 640px; }
+    .article-body th { white-space: nowrap; }
+    .article-body td { vertical-align: top; }
+
+    /* read-only checklist (Part 17) */
+    .article-body ul.task-list { list-style: none; padding-left: 0.2em; }
+    .article-body ul.task-list li { position: relative; padding-left: 1.8em; }
+    .article-body ul.task-list label {
+      display: inline;
+      font-size: inherit !important;
+      color: inherit !important;
+      margin: 0;
+      cursor: default;
+    }
+    .article-body ul.task-list input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute !important;
+      left: 0;
+      top: 0.38em;
+      width: 1em;
+      height: 1em;
+      margin: 0;
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+      border-radius: 3px;
+      background: transparent;
+      opacity: 1 !important;
+      pointer-events: none;
+    }
+
+    .article-body blockquote {
+      margin: 24px 0;
+      padding: 14px 20px;
+      border-left: 3px solid #fbbf24;
+      background: rgba(251, 191, 36, 0.06) !important;
+      border-radius: 4px;
+    }
+    .article-body blockquote p:last-child { margin-bottom: 0; }
+
+    /* reading list */
+    .reading-intro { color: #a8a8a8 !important; font-size: 0.95rem; margin-bottom: 8px !important; }
+    .article-body ul.reading-list { list-style: none; padding-left: 0; margin-bottom: 1.6em; }
+    .article-body ul.reading-list li {
+      padding: 10px 0;
+      margin: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .reading-list a { font-weight: 500; }
+    .reading-date { color: #7a7a7a; font-size: 0.78rem; white-space: nowrap; }
+    .reading-why { display: block; color: #bdbdbd; margin-top: 2px; }
+    .update-log li { font-family: 'Roboto', sans-serif; font-size: 0.92rem; }
+
+    /* figures (shared look from paper-viz.css) */
+    .hx-fig:not(.is-ready) { display: none; }
+    @media (max-width: 560px) { .hx-fig { padding: 12px 10px 10px; } }
+    .hx-fig .pv-seg button { font-size: 0.76rem; }
+    .hx-rows { display: grid; gap: 7px; margin: 8px 0 6px; }
+    .hx-row {
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr) 76px;
+      align-items: center;
+      gap: 10px;
+      font: 0.78rem 'Roboto', sans-serif;
+      color: #c3c2b7;
+      transition: opacity 0.35s ease;
+    }
+    .hx-row.is-off { opacity: 0.12; }
+    .hx-row-head { color: #898781; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; }
+    .hx-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .hx-track { display: flex; height: 24px; }
+    .hx-block {
+      flex: none;
+      height: 100%;
+      min-width: 2px;
+      box-shadow: inset -1px 0 0 #161616;
+      background: #2c2c2a;
+      color: #10100f;
+      font: 600 0.68rem/24px 'Roboto', sans-serif;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0;
+      transition: background-color 0.35s ease, opacity 0.35s ease;
+      cursor: default;
+    }
+    .hx-block:first-child { border-radius: 2px 0 0 2px; }
+    .hx-block:last-child { border-radius: 0 2px 2px 0; }
+    .hx-block.is-hot { filter: brightness(1.25); }
+    .hx-block .hx-label { padding-left: 5px; }
+    .hx-block .hx-label.is-hidden { visibility: hidden; }
+    .hx-unit { display: none; color: #898781; }
+    .hx-block.is-again { background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.28) 0 4px, transparent 4px 8px); }
+    .hx-block.is-changed { box-shadow: inset 0 0 0 2px #ffd1d1; }
+    .hx-key.is-again { background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 4px); }
+    .hx-key.is-changed { box-shadow: inset 0 0 0 1.5px #ffd1d1; }
+    @media (max-width: 560px) {
+      .hx-row { grid-template-columns: 1fr auto; row-gap: 3px; }
+      .hx-row .hx-track { grid-column: 1 / -1; grid-row: 2; }
+      .hx-row-head { display: none; }
+      .hx-unit { display: inline; }
+    }
+    .hx-totals { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; font: 0.8rem 'Roboto', sans-serif; color: #c3c2b7; }
+    .hx-totals strong { color: #f0efec; font-size: 1.05rem; font-variant-numeric: tabular-nums; margin-left: 4px; }
+    .hx-play {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      color: #c3c2b7;
+      font: 500 0.76rem 'Roboto', sans-serif;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .hx-play:hover { background: rgba(255, 255, 255, 0.05); }
+    .hx-play:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
+    .hx-svg text { font-family: 'Roboto', sans-serif; }
+    .hx-box rect { transition: fill 0.35s ease, stroke 0.35s ease; }
+    .hx-move { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .hx-block, .hx-row, .hx-box rect, .hx-move { transition: none !important; }
+    }
+  </style>
+
+  <title>Harness A to Z: How an Efficient AI Agent Harness Works | Zahidul Haque Alvi</title>
+  <meta name="description" content="Everything around the model, in plain words: the agent loop, tools, MCP, history, the prompt cache, safety rules, checks, and what research says makes a harness efficient.">
+  <meta name="keywords" content="ai-agents, agent-harness, coding-agents, llm, prompt-caching, mcp">
+  <meta name="author" content="Md. Zahidul Haque Alvi">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Harness A to Z: How an Efficient AI Agent Harness Works">
+  <meta property="og:description" content="Everything around the model, in plain words: the agent loop, tools, MCP, history, the prompt cache, safety rules, checks, and what research says makes a harness efficient.">
+  <meta property="og:url" content="https://alvi75.github.io/blog/harness-a-to-z.html">
+  <meta property="og:site_name" content="Zahidul Haque Alvi">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:tag" content="ai-agents">
+  <meta property="article:tag" content="agent-harness">
+  <meta property="article:tag" content="coding-agents">
+  <meta property="article:tag" content="llm">
+  <meta property="article:tag" content="prompt-caching">
+  <meta property="article:tag" content="mcp">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Harness A to Z: How an Efficient AI Agent Harness Works">
+  <meta name="twitter:description" content="Everything around the model, in plain words: the agent loop, tools, MCP, history, the prompt cache, safety rules, checks, and what research says makes a harness efficient.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/zh_icon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/zh_icon.png">
+  <link rel="shortcut icon" href="/assets/img/zh_icon.png">
+
+  <!-- Fonts and Icons -->
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons" />
+  <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/paper-viz.css">
+  <link rel="canonical" href="/blog/harness-a-to-z.html">
+</head>
+<body>
+  <!-- Header -->
+  <nav id="navbar" class="navbar fixed-top navbar-expand-md z-depth-1 navbar-dark">
+    <div class="container-fluid p-0">
+        <a class="navbar-brand title" href="/"><span class="font-weight-bold">Zahidul</span> Haque</a>
+      <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item ">
+            <a class="nav-link" href="/">About</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/cv/">CV</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/projects/">Projects</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/publications/">Publications</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/teaching/">Teaching</a>
+          </li>
+          <li class="nav-item navbar-active font-weight-bold">
+            <a class="nav-link" href="/blog/">Blog <span class="sr-only">(current)</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scrolling Progress Bar -->
+  <progress id="progress" value="0">
+    <div class="progress-container">
+      <span class="progress-bar"></span>
+    </div>
+  </progress>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="post-layout">
+
+      <aside class="side-toc" aria-label="On this page">
+        <div class="side-toc-title">On this page</div>
+        <ol id="side-toc-list"></ol>
+      </aside>
+
+      <div class="article-container">
+
+        <a class="back-link" href="/blog/">&larr; Back to Blog</a>
+
+        <!-- Article Header -->
+        <div class="article-header">
+          <h1>Harness A to Z: How an Efficient AI Agent Harness Works</h1>
+          <p class="article-subtitle">Everything around the model, in plain words: the agent loop, tools, MCP, history, the prompt cache, safety rules, checks, and what research says makes a harness efficient.</p>
+          <p class="article-meta">November 2026</p>
+          <p class="article-tags"><span class="tag">ai-agents</span><span class="tag">agent-harness</span><span class="tag">coding-agents</span><span class="tag">llm</span><span class="tag">prompt-caching</span><span class="tag">mcp</span></p>
+        </div>
+
+        <div class="pv-tldr living-note">
+          <div class="pv-tldr-label">A living guide</div>
+          <p>Harness research moves fast. I will keep adding papers and sections when they make the picture
+          clearer, and every change is listed in the <a href="#update-log">update log</a> at the end.
+          Last updated: November 29, 2026.</p>
+        </div>
+
+        <!-- Article Body -->
+        <div class="article-body">
+
+<p>An AI coding agent is two things: a <strong>model</strong> and a <strong>harness</strong>. The model is the AI that reads and writes text. The harness is everything else: the loop that keeps it working, the tools it can use, what it reads on every step, the safety rules, the checks, and when it stops.</p>
+<p>People usually talk about the model. But in 2026, study after study found that the harness changes the <strong>cost</strong> of a run a lot, sometimes changes <strong>who wins</strong> a comparison, and decides whether the result can be <strong>trusted</strong>.</p>
+<p>This guide explains the whole harness from A to Z, in plain words, with real code and real numbers. You do not need to know anything about agents to read it. Every term is explained the first time it appears, and there is a glossary at the end.</p>
+<p><strong>How to read this guide</strong></p>
+<ul>
+<li>Parts 1 to 5 explain how a harness works: the loop, the code, what the model reads, and tool calls.</li>
+<li>Parts 6 to 14 go through each part of a harness one at a time.</li>
+<li>Parts 15 to 20 cover what research has found: what matters, what makes a harness efficient, and what is still unknown. Part 21 is a glossary.</li>
+<li>Small examples marked <strong>(made-up example)</strong> are invented to teach an idea. Every other number comes from a paper or report listed in the Sources.</li>
+</ul>
+<nav aria-label="Contents" class="toc"><h2 id="contents">Contents<a aria-label="Link to this section" class="heading-anchor" href="#contents"></a></h2><ol type="1">
+<li><a href="#1-three-words-model-harness-agent">Three words: model, harness, agent</a></li>
+<li><a href="#2-the-agent-loop">The agent loop</a></li>
+<li><a href="#3-the-whole-loop-in-85-lines-of-python">The whole loop in 85 lines of Python</a></li>
+<li><a href="#4-what-the-model-reads-on-every-call">What the model reads on every call</a></li>
+<li><a href="#5-a-tool-call-up-close">A tool call, up close</a></li>
+<li><a href="#6-tools-built-in-tools-and-mcp-tools">Tools: built-in tools and MCP tools</a></li>
+<li><a href="#7-instructions-and-project-rule-files">Instructions and project rule files</a></li>
+<li><a href="#8-managing-the-history">Managing the history</a></li>
+<li><a href="#9-the-prompt-cache-why-some-changes-cost-so-much">The prompt cache: why some changes cost so much</a></li>
+<li><a href="#10-guards-permissions-and-the-sandbox">Guards, permissions and the sandbox</a></li>
+<li><a href="#11-guides-and-sensors-steering-and-checking">Guides and sensors: steering and checking</a></li>
+<li><a href="#12-stopping-rules-and-budgets">Stopping rules and budgets</a></li>
+<li><a href="#13-long-jobs-across-many-sessions">Long jobs across many sessions</a></li>
+<li><a href="#14-what-a-harness-looks-like-in-files">What a harness looks like in files</a></li>
+<li><a href="#15-does-the-harness-matter">Does the harness matter?</a></li>
+<li><a href="#16-why-the-same-task-runs-differently-each-time">Why the same task runs differently each time</a></li>
+<li><a href="#17-what-makes-a-harness-efficient-a-checklist">What makes a harness efficient: a checklist</a></li>
+<li><a href="#18-harnesses-that-improve-themselves">Harnesses that improve themselves</a></li>
+<li><a href="#19-a-short-history-of-harnesses">A short history of harnesses</a></li>
+<li><a href="#20-what-is-still-unknown">What is still unknown</a></li>
+<li><a href="#21-glossary-from-a-to-z">Glossary from A to Z</a></li>
+<li><a href="#22-sources">Sources</a></li>
+</ol></nav>
+
+<hr/>
+<h2 id="1-three-words-model-harness-agent">1. Three words: model, harness, agent<a aria-label="Link to this section" class="heading-anchor" href="#1-three-words-model-harness-agent"></a></h2>
+<ul>
+<li><strong>Model</strong>: the AI that reads text and writes text. Claude, GPT and Qwen are models. A model cannot open a file, run a command or remember anything between calls. It only reads what it is given and writes a reply.</li>
+<li><strong>Harness</strong>: the program around the model. It decides what the model reads, runs the commands the model asks for, keeps the record of what happened, checks the work, and decides when to stop. Some people call it a <strong>scaffold</strong>.</li>
+<li><strong>Agent</strong>: a model plus a harness, working step by step until a task is done.</li>
+</ul>
+<blockquote>
+<p><strong>Agent = Model + Harness.</strong> Same model, different harness, different agent.</p>
+</blockquote>
+<h3 id="the-harness-has-layers">The harness has layers<a aria-label="Link to this section" class="heading-anchor" href="#the-harness-has-layers"></a></h3>
+<p>For a coding tool like Claude Code, there are really two harness layers around the model:</p>
+<figure class="pv-figure hx-fig" id="fig-layers"><figcaption><strong>Figure 1.</strong> Three nested layers: your harness, the tool's harness, and the model. The text version is below.</figcaption></figure><pre class="diagram" tabindex="0"><code class="nohighlight">┌──────────────────────────────────────────────────────────┐
+│  YOUR HARNESS  (you build it for your project)           │
+│  rule files, settings, extra tools, tests, checks        │
+│   ┌──────────────────────────────────────────────────┐   │
+│   │  THE TOOL'S HARNESS  (built by the tool's makers)│   │
+│   │  the loop, built-in instructions, built-in tools │   │
+│   │   ┌──────────────────────────────────────────┐   │   │
+│   │   │  MODEL  (built by the AI company)        │   │   │
+│   │   └──────────────────────────────────────────┘   │   │
+│   └──────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────┘</code></pre>
+<ul>
+<li><strong>The tool's harness</strong> comes with the tool you install. In Claude Code, the loop and the built-in instructions are inside the program; you cannot rewrite them.</li>
+<li><strong>Your harness</strong> is what you add around it for your own project: a rules file, a settings file, extra tools, your tests. You fully control this layer.</li>
+<li>In <strong>open-source harnesses</strong> (mini-swe-agent, OpenHands, OpenCode), you can edit the middle layer too, because the code is open. That is why most research experiments use them.</li>
+</ul>
+<p>This layered picture comes from Birgitta Böckeler's article on harness engineering (see Sources).</p>
+<hr/>
+<h2 id="2-the-agent-loop">2. The agent loop<a aria-label="Link to this section" class="heading-anchor" href="#2-the-agent-loop"></a></h2>
+<p>Every agent, from a 100-line script to Claude Code, repeats the same four steps.</p>
+<figure class="pv-figure hx-fig" id="fig-loop"><figcaption><strong>Figure 2.</strong> The highlight walks around the loop. The text version is below.</figcaption></figure><pre class="diagram" tabindex="0"><code class="nohighlight">   ┌──────────────────────┐      ┌──────────────────────┐      ┌──────────────────────┐
+   │ 1. Build the request │ ───▶ │ 2. Call the model    │ ───▶ │ 3. Check and run     │
+   │ tools, instructions, │      │ it asks for a tool,  │      │ safety check, then   │
+   │ task, history        │      │ or says it is done   │      │ run the tool         │
+   └──────────────────────┘      └──────────────────────┘      └──────────────────────┘
+              ▲                                                            │
+              │                                                            ▼
+   ┌──────────────────────┐                                    ┌──────────────────────┐
+   │ Done?                │ ◀───────────────────────────────── │ 4. Add the result    │
+   │ no: go again         │                                    │ add it to the history│
+   │ yes: hand in the fix │                                    └──────────────────────┘
+   └──────────────────────┘</code></pre>
+<p>The model never touches the computer. It only <strong>asks</strong>. The harness <strong>acts</strong>.</p>
+<h3 id="one-turn-of-the-loop-for-real">One turn of the loop, for real<a aria-label="Link to this section" class="heading-anchor" href="#one-turn-of-the-loop-for-real"></a></h3>
+<p>The task is a real Django bug: <em>"floatformat loses precision for Decimal numbers."</em></p>
+<ol type="1">
+<li><strong>Build the request.</strong> The harness puts together the list of tools, its instructions, and the bug report.</li>
+<li><strong>Call the model.</strong> The model replies: <code>use bash: grep -rn "floatformat" django/</code>. (<code>grep</code> is a command that finds a word in every file of a folder.)</li>
+<li><strong>Check and run.</strong> The harness checks the command is allowed, then runs it.</li>
+<li><strong>Add the result.</strong> grep prints <code>django/template/defaultfilters.py:95: def floatformat(...)</code>. The harness adds both the model's request and this output to the <strong>history</strong>, which is the running record of the run.</li>
+<li><strong>Done?</strong> Not yet. Back to step 1. The next request now includes the history, so the model knows where the function is.</li>
+</ol>
+<p>The model decided to search because of what it read: the bug report names <code>floatformat</code>, its instructions say "find the code, fix it, run the tests", and its tool list includes bash. If its tool list had a web-search tool, it might have searched the internet instead. <strong>The tools you give an agent change what it tries first, not just what it can do.</strong></p>
+<hr/>
+<h2 id="3-the-whole-loop-in-85-lines-of-python">3. The whole loop in 85 lines of Python<a aria-label="Link to this section" class="heading-anchor" href="#3-the-whole-loop-in-85-lines-of-python"></a></h2>
+<p>Here is a complete, working coding agent. It talks to any model server that accepts OpenAI-style requests (for example llama.cpp or vLLM). Read <code>run_agent</code> first; it calls everything else.</p>
+<pre class="code-block" data-lang="python" tabindex="0"><code class="language-python"># mini_agent.py: a minimal coding agent, written top down
+import json, os, subprocess
+from openai import OpenAI   # any OpenAI-compatible server: llama.cpp, vLLM, OpenRouter
+
+client = OpenAI(base_url=os.environ.get("BASE_URL", "http://localhost:8080/v1"),
+                api_key=os.environ.get("API_KEY", "none"))
+MODEL = os.environ.get("MODEL", "qwen3.8-27b")
+
+# ---------- 1. The loop: read this first ----------
+def run_agent(task, workdir, step_limit=30, log_path="run.jsonl"):
+    messages = [{"role": "system", "content": SYSTEM.format(workdir=workdir)},
+                {"role": "user", "content": task}]
+    with open(log_path, "w") as log:
+        for step in range(1, step_limit + 1):
+            reply = call_model(messages)                   # 2. ask the model
+            messages.append(reply["message"])              #    keep its turn in the history
+            record(log, step, reply)                       # 6. recorder
+            calls = reply["message"].get("tool_calls") or []
+            if not calls:                                  #    no tool call: nudge it
+                messages.append({"role": "user", "content": "Use a tool, or call submit."})
+                continue
+            for call in calls:
+                name = call["function"]["name"]
+                args = json.loads(call["function"]["arguments"] or "{}")
+                if name == "submit":                       # 5. stopping rule
+                    return {"status": "submitted", "steps": step}
+                output = run_tool(name, args, workdir)     # 3. guards + tools
+                messages.append({"role": "tool", "tool_call_id": call["id"],
+                                 "content": cut(output)})  # 4. output handling
+    return {"status": "step limit", "steps": step_limit}
+
+# ---------- 2. The model call ----------
+def call_model(messages):
+    resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
+    msg = resp.choices[0].message.model_dump(exclude_none=True)
+    return {"message": msg, "usage": resp.usage}
+
+# ---------- 3. Tools: what the model sees, and what really runs ----------
+TOOLS = [
+  {"type": "function", "function": {"name": "bash",
+     "description": "Run a shell command in the repository. Returns exit code, stdout and stderr.",
+     "parameters": {"type": "object", "properties": {"command": {"type": "string"}},
+                    "required": ["command"]}}},
+  {"type": "function", "function": {"name": "submit",
+     "description": "Call this when the fix is done and tested.",
+     "parameters": {"type": "object", "properties": {}}}},
+]
+BLOCKED = ["rm -rf /", "git reset --hard", "sudo ", "curl ", "wget "]   # policy guards
+
+def run_tool(name, args, workdir):
+    if name != "bash":
+        return f"Unknown tool: {name}"
+    cmd = args.get("command", "")
+    if any(b in cmd for b in BLOCKED):
+        return "Blocked by policy. Try another way."
+    try:
+        p = subprocess.run(cmd, shell=True, cwd=workdir, capture_output=True,
+                           text=True, timeout=60)
+        return f"exit code {p.returncode}\n{p.stdout}{p.stderr}"
+    except subprocess.TimeoutExpired:
+        return "Timed out after 60 s."
+
+# ---------- 4. Output handling: keep the head and tail of long outputs ----------
+def cut(text, limit=4000):
+    if len(text) &lt;= limit:
+        return text
+    half = limit // 2
+    return text[:half] + f"\n... [{len(text) - limit} characters cut] ...\n" + text[-half:]
+
+# ---------- 5. The prompt ----------
+SYSTEM = """You are a coding agent. The repository is at {workdir}.
+Inspect the code with bash, make the smallest fix, run the tests,
+then call submit."""
+
+# ---------- 6. The recorder: one line per model call ----------
+def record(log, step, reply):
+    u = reply["usage"]
+    calls = reply["message"].get("tool_calls") or []
+    log.write(json.dumps({"step": step,
+        "input_tokens": u.prompt_tokens if u else None,
+        "output_tokens": u.completion_tokens if u else None,
+        "actions": [c["function"]["arguments"] for c in calls]}) + "\n")
+
+if __name__ == "__main__":
+    print(run_agent("test_calc.py fails. Fix calc.py so the test passes.", workdir="demo"))</code></pre>
+<h3 id="what-each-part-does">What each part does<a aria-label="Link to this section" class="heading-anchor" href="#what-each-part-does"></a></h3>
+<div aria-label="Table, scrolls sideways" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part in the code</th>
+<th>What it does</th>
+<th>Harness part it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_agent</code></td>
+<td>The loop: call the model, run its tool, add the result, repeat</td>
+<td>The loop</td>
+</tr>
+<tr>
+<td><code>call_model</code></td>
+<td>Sends the whole <code>messages</code> list and gets the reply</td>
+<td>The model call</td>
+</tr>
+<tr>
+<td><code>TOOLS</code></td>
+<td>The tool descriptions the model reads on every call</td>
+<td>Tools</td>
+</tr>
+<tr>
+<td><code>run_tool</code> + <code>BLOCKED</code></td>
+<td>Refuses blocked commands, then runs the rest</td>
+<td>Guards and tools</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>Shortens long outputs to the first and last 2,000 characters</td>
+<td>Output handling</td>
+</tr>
+<tr>
+<td><code>SYSTEM</code></td>
+<td>The harness's instructions</td>
+<td>Instructions</td>
+</tr>
+<tr>
+<td><code>record</code></td>
+<td>Writes one log line per call</td>
+<td>Logging (the trajectory)</td>
+</tr>
+<tr>
+<td><code>step_limit</code> and <code>submit</code></td>
+<td>When the loop ends</td>
+<td>Stopping rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three Python words to know:</p>
+<ul>
+<li><code>messages</code> is a list holding the <strong>history</strong>. Everything in it is sent to the model on every call.</li>
+<li><code>.append(...)</code> adds something <strong>to the end</strong> of that list. This one detail matters a lot for cost (Part 9).</li>
+<li><code>subprocess.run(...)</code> is the line that actually runs a command on the computer. Only the harness does this.</li>
+</ul>
+<h3 id="follow-one-run-by-hand">Follow one run by hand<a aria-label="Link to this section" class="heading-anchor" href="#follow-one-run-by-hand"></a></h3>
+<p>The practice bug: <code>calc.py</code> computes an average and adds <code>+ 1</code> by mistake, so a test fails.</p>
+<pre class="diagram" tabindex="0"><code class="nohighlight">Call 1 sends:  [TOOLS] [SYSTEM] [TASK: "test_calc.py fails, fix calc.py"]
+  model asks:  bash: cat calc.py
+  harness adds: the file, which shows "return sum(xs) / len(xs) + 1"
+
+Call 2 sends:  [TOOLS] [SYSTEM] [TASK] [cat calc.py → the code]
+  model asks:  bash: sed -i 's/ + 1//' calc.py &amp;&amp; python -m pytest -q
+  harness adds: "1 passed"
+
+Call 3 sends:  [TOOLS] [SYSTEM] [TASK] [cat calc.py] [sed + pytest → "1 passed"]
+  model asks:  submit
+  loop ends:   {"status": "submitted", "steps": 3}</code></pre>
+<p>New things are only ever added at the end. Nothing old is changed. Remember this; Part 9 explains why it keeps the run cheap.</p>
+<p><strong>A good test of understanding:</strong> close this page and write <code>run_agent</code>, <code>call_model</code>, <code>run_tool</code> and <code>cut</code> from a blank file. If you can, you understand every part of a harness.</p>
+<hr/>
+<h2 id="4-what-the-model-reads-on-every-call">4. What the model reads on every call<a aria-label="Link to this section" class="heading-anchor" href="#4-what-the-model-reads-on-every-call"></a></h2>
+<p>The model has no memory between calls. So on every call, the harness sends the <strong>whole request again</strong>: everything from before, plus the newest step. The request grows like a stack of blocks.</p>
+<p>Here is a run on the floatformat bug <strong>(made-up example, realistic sizes)</strong>. Sizes are in <strong>tokens</strong>; a token is a small piece of text, about ¾ of a word, and models are priced per token.</p>
+<figure class="pv-figure hx-fig" id="fig-request"><figcaption><strong>Figure 3.</strong> The run listed below, one bar per call (made-up example). Tap or click a block to see its size.</figcaption></figure><pre class="diagram" tabindex="0"><code class="nohighlight">Call 1:  [TOOLS 21,000] [INSTRUCTIONS + TASK 13,000]                                          = 34,000
+Call 2:  [TOOLS] [INSTRUCTIONS + TASK] [grep 1,150]                                           = 35,150
+Call 3:  [TOOLS] [INSTRUCTIONS + TASK] [grep] [open file 9,750]                               = 44,900
+Call 4:  [TOOLS] [INSTRUCTIONS + TASK] [grep] [open file] [web search 2,450]                  = 47,350
+Call 5:  [TOOLS] [INSTRUCTIONS + TASK] [grep] [open file] [web search] [edit 400]             = 47,750
+Call 6:  [TOOLS] [INSTRUCTIONS + TASK] [grep] [open file] [web search] [edit] [tests 2,050]   = 49,800</code></pre>
+<p>Each step block holds the model's short request plus what the tool printed.</p>
+<p><strong>What is inside the first two blocks:</strong></p>
+<ul>
+<li><strong>TOOLS (21,000):</strong> descriptions of every tool the model may use. Built-in tools 6,000 + tools from outside servers 15,000.</li>
+<li><strong>INSTRUCTIONS + TASK (13,000):</strong> the harness's instructions 9,000 + a list of skills 1,500 + the project's rules file 2,000 + the bug report itself, only 500.</li>
+</ul>
+<p><strong>What to notice:</strong></p>
+<ul>
+<li>The bug report is 500 of the first 34,000 tokens. Most of what the model reads is setup.</li>
+<li>The big file opened at call 3 is sent again in calls 4, 5 and 6.</li>
+<li>Over 6 calls the model reads 34,000 + 35,150 + 44,900 + 47,350 + 47,750 + 49,800 = <strong>258,950 tokens</strong>, even though only 49,800 tokens of text exist.</li>
+</ul>
+<p>This is why agents are expensive. A 2026 study measured that agent coding tasks use about <strong>1,000× more tokens</strong> than answering a code question, and that runs of the same task can differ by up to <strong>30×</strong> in total tokens.</p>
+<p>The most a model can read in one call is its <strong>context window</strong> (for example 131,072 tokens). When the request grows past it, the harness must shrink the history (Part 8).</p>
+<hr/>
+<h2 id="5-a-tool-call-up-close">5. A tool call, up close<a aria-label="Link to this section" class="heading-anchor" href="#5-a-tool-call-up-close"></a></h2>
+<p>A <strong>tool call</strong> is just text in a fixed format. The model writes "I want this tool, with these inputs" and stops. The harness runs it and sends back a <strong>tool result</strong>. Here is the real shape on Anthropic's API (other providers look similar).</p>
+<p><strong>1. What the harness sends:</strong></p>
+<pre class="code-block" data-lang="json" tabindex="0"><code class="language-json">{
+  "tools": [ { "name": "bash",
+               "description": "Run a shell command",
+               "input_schema": { "type": "object",
+                                 "properties": { "command": { "type": "string" } } } } ],
+  "system": "You fix bugs in /testbed ...",
+  "messages": [
+    { "role": "user", "content": "Fix: floatformat loses precision for Decimal ..." }
+  ]
+}</code></pre>
+<p><strong>2. What the model sends back:</strong></p>
+<pre class="code-block" data-lang="json" tabindex="0"><code class="language-json">{ "stop_reason": "tool_use",
+  "content": [ { "type": "tool_use", "id": "t1", "name": "bash",
+                 "input": { "command": "grep -rn floatformat django/" } } ] }</code></pre>
+<p><strong>3. What the harness adds before the next call:</strong></p>
+<pre class="code-block" data-lang="json" tabindex="0"><code class="language-json">{ "role": "assistant", "content": [ "...the tool_use block above..." ] },
+{ "role": "user", "content": [ { "type": "tool_result", "tool_use_id": "t1",
+                                 "content": "django/template/defaultfilters.py:95: def floatformat(..." } ] }</code></pre>
+<p>What each piece means:</p>
+<ul>
+<li><code>"tools"</code> is the TOOLS block from Part 4. The description of every tool is sent on <strong>every</strong> call. A tool's name, description and input list is called its <strong>tool schema</strong>.</li>
+<li><code>"stop_reason": "tool_use"</code> means "I want a tool; send me the result." Any other stop reason means the model is done for now.</li>
+<li>Step 3 adds two messages <strong>at the end</strong> of the history.</li>
+<li>Some harnesses skip this format. mini-swe-agent lets the model write a bash command in plain text and picks it out of the reply. Same loop, different format.</li>
+</ul>
+<hr/>
+<h2 id="6-tools-built-in-tools-and-mcp-tools">6. Tools: built-in tools and MCP tools<a aria-label="Link to this section" class="heading-anchor" href="#6-tools-built-in-tools-and-mcp-tools"></a></h2>
+<p>A <strong>tool</strong> is an action the harness can do for the model: run a command, edit a file, search the web. The model never runs the tool. It only reads the tool's <strong>description</strong> and asks for it by name.</p>
+<h3 id="built-in-tools-are-static-mcp-tools-are-dynamic">Built-in tools are static; MCP tools are dynamic<a aria-label="Link to this section" class="heading-anchor" href="#built-in-tools-are-static-mcp-tools-are-dynamic"></a></h3>
+<div aria-label="Table, scrolls sideways" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Built-in tools (static)</th>
+<th>MCP tools (dynamic)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who provides them</td>
+<td>The harness's own code</td>
+<td>Separate programs called <strong>MCP servers</strong> that the user connects</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>bash, edit file</td>
+<td>a GitHub server, a web-search server, a database server</td>
+</tr>
+<tr>
+<td>When the list is known</td>
+<td>Before the run; the same every time</td>
+<td>When the harness starts, it asks each server for its list</td>
+</tr>
+<tr>
+<td>Can it change during a run?</td>
+<td>No</td>
+<td>Yes: a server can announce that its tool list changed</td>
+</tr>
+<tr>
+<td>Same for every user?</td>
+<td>Yes</td>
+<td>No: it depends on which servers each person connected</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MCP</strong> (Model Context Protocol) is a standard way to plug outside tools into any harness. The words you will see:</p>
+<ul>
+<li><strong>Host</strong>: the app you use, such as Claude Code.</li>
+<li><strong>Client</strong>: a connector inside the host; one per server.</li>
+<li><strong>Server</strong>: the outside program that offers tools.</li>
+<li><code>tools/list</code>: the request the client sends at start to get the server's tools.</li>
+<li><code>tools/call</code>: the request the client sends to run a tool, with its name and inputs.</li>
+<li><code>notifications/tools/list_changed</code>: the message a server sends when its tool list changes.</li>
+</ul>
+<h3 id="tool-descriptions-cost-tokens-on-every-call">Tool descriptions cost tokens on every call<a aria-label="Link to this section" class="heading-anchor" href="#tool-descriptions-cost-tokens-on-every-call"></a></h3>
+<p>Every tool description sits in the TOOLS block, which is sent on every call. A few built-in tools are small. Many MCP tools are not.</p>
+<pre class="diagram" tabindex="0"><code class="nohighlight">Built-in only:              [bash] [edit]                                    small
+Built-in + MCP, all loaded: [bash] [edit] [58 MCP tool descriptions ......]  ≈ 55,000 tokens
+Built-in + MCP, on demand:  [bash] [edit] [tool_search]                      ≈ 8,700 tokens</code></pre>
+<p>The 55,000 and 8,700 numbers are from Anthropic's own example of 58 tools from 5 servers.</p>
+<h3 id="loading-tools-on-demand-tool-search-step-by-step">Loading tools on demand ("tool search"), step by step<a aria-label="Link to this section" class="heading-anchor" href="#loading-tools-on-demand-tool-search-step-by-step"></a></h3><figure class="pv-figure hx-fig" id="fig-toolsearch"><figcaption><strong>Figure 4.</strong> The four steps listed below. Only the end of the request changes.</figcaption></figure>
+<ol type="1">
+<li>The harness knows all 58 tools, but sends the model only a few tools plus one called <code>tool_search</code>.</li>
+<li>The model needs the web, so it calls <code>tool_search("search the web")</code>.</li>
+<li>The harness finds <code>web_search</code> and sends back its description as a tool result, <strong>at the end of the history</strong>.</li>
+<li>The model can now call <code>web_search</code>. The cost is one extra step.</li>
+</ol>
+<p>A related idea from Anthropic gives the agent its tools as <strong>code files</strong> that it opens only when needed; in one example this cut 150,000 tokens to 2,000.</p>
+<p>An independent 2026 system that recommends tools on demand (from a catalog of about 8,200 tools) cut input tokens by 17% with Codex and 40% with Claude Code, and lowered the bill by up to 40% with the same task completion, compared with a fixed list of 100 tools.</p>
+<h3 id="skills-work-the-same-way">Skills work the same way<a aria-label="Link to this section" class="heading-anchor" href="#skills-work-the-same-way"></a></h3>
+<p>A <strong>skill</strong> is a folder of instructions for one kind of job. Only each skill's name and one-line description sit in the instructions. The full instructions are added at the end of the history only when the model decides to use that skill.</p>
+<h3 id="fewer-better-designed-tools-often-win">Fewer, better-designed tools often win<a aria-label="Link to this section" class="heading-anchor" href="#fewer-better-designed-tools-often-win"></a></h3>
+<ul>
+<li><strong>mini-swe-agent</strong> has one tool, bash, and scores over 74% on SWE-bench Verified (a standard set of real GitHub bugs).</li>
+<li>A 2026 study gave Claude Code and Codex CLI either their normal tools, bash only, or a single "run code" tool. The single run-code tool was cheaper or tied in 3 of 4 cases, with the same pass rate.</li>
+<li>Another 2026 study (<em>The Devil Is in the Interface</em>) tested six tool designs with the same models and tasks over 11,700 runs. A Python tool reached similar results with <strong>41.6% fewer steps</strong> and <strong>56.3% fewer tokens</strong> than bash only. Small, single-purpose tools made results more consistent from run to run.</li>
+<li>A source-code study of 11 real harnesses found skills in 9 of 11 and MCP in 8 of 11.</li>
+</ul>
+<h3 id="tools-change-behavior">Tools change behavior<a aria-label="Link to this section" class="heading-anchor" href="#tools-change-behavior"></a></h3>
+<p>The tool list is part of what the model reads, so it shapes the model's first move. With only bash, a coding agent searches the code with <code>grep</code> and works out a fix. With <code>web_search</code> in its list, it may search the internet and find the fix someone already wrote. Adding a tool is a behavior change, not just a new ability.</p>
+<hr/>
+<h2 id="7-instructions-and-project-rule-files">7. Instructions and project rule files<a aria-label="Link to this section" class="heading-anchor" href="#7-instructions-and-project-rule-files"></a></h2>
+<p><strong>Instructions</strong> tell the model who it is and how to work. They come in two kinds:</p>
+<ul>
+<li>The <strong>system prompt</strong>: the harness's fixed instructions at the start of every request. Example: "You are a coding agent. Inspect the code, make the smallest fix, run the tests, then call submit."</li>
+<li>A <strong>project rules file</strong> that the harness adds to the instructions: <code>CLAUDE.md</code> for Claude Code, <code>AGENTS.md</code> for Codex and several other tools.</li>
+</ul>
+<p>A small rules file:</p>
+<pre class="code-block" data-lang="markdown" tabindex="0"><code class="language-markdown"># Project rules
+- Run tests with: python -m pytest tests/template_tests
+- Make the smallest change that fixes the bug
+- Do not edit files outside django/template/</code></pre>
+<p>What practice teaches:</p>
+<ul>
+<li><strong>Keep it short and point to more.</strong> OpenAI's team found that one big instructions file "failed in predictable ways". They used an <code>AGENTS.md</code> of about 100 lines as a table of contents pointing into a <code>docs/</code> folder.</li>
+<li><strong>Rules work best as checks, not text.</strong> The same team turned rules into custom linters (programs that check code) whose error messages tell the agent how to fix the problem.</li>
+<li><strong>Instructions are the cheapest part to change</strong>, but one study of an automatic harness improver found most of the gain came from tools, the code around tool calls, and memory, <strong>not</strong> from the system prompt.</li>
+</ul>
+<hr/>
+<h2 id="8-managing-the-history">8. Managing the history<a aria-label="Link to this section" class="heading-anchor" href="#8-managing-the-history"></a></h2>
+<p>The history grows every step. Sooner or later the harness must decide what to keep. There are five common choices.</p>
+<div aria-label="Table, scrolls sideways" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keep everything</strong></td>
+<td>Append every step, never change old ones</td>
+<td>mini-swe-agent ("a completely linear history")</td>
+</tr>
+<tr>
+<td><strong>Cut long outputs</strong></td>
+<td>Shorten each tool output before adding it</td>
+<td><code>cut()</code> in the code above keeps the first and last 2,000 characters</td>
+</tr>
+<tr>
+<td><strong>Hide old outputs</strong> (masking)</td>
+<td>Replace tool outputs older than a few steps with a short note like <code>[old output hidden]</code></td>
+<td>Studied with SWE-agent and OpenHands</td>
+</tr>
+<tr>
+<td><strong>Summarize</strong> (compaction)</td>
+<td>Replace much of the old history with a summary written by the model</td>
+<td>Claude Code does this when the request gets too long</td>
+</tr>
+<tr>
+<td><strong>Start fresh with notes</strong></td>
+<td>End the session; the next one reads a short progress file</td>
+<td>Anthropic's long-running agents (Part 13)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the evidence says:</p>
+<ul>
+<li><strong>Hiding old outputs halves cost</strong> compared with keeping everything, and solves as many tasks as AI summaries (<em>The Complexity Trap</em>, 2025). A mix of both cut cost a further 7%.</li>
+<li><strong>History rules matter most when space is tight.</strong> With a small 20,480-token window, shortening older tool results and reacting when the agent stalls raised fully solved tasks from 43 to 72 out of 169. With a large window, the difference was small.</li>
+<li><strong>Simple rules first, AI summaries second</strong> was the most efficient order in a controlled 2026 study of 176 settings.</li>
+<li><strong>Dropping history can hurt success, not just cost</strong>, when the dropped fact cannot be seen again (for example, a test output that changed). Summaries that keep notes recovered most of the loss in one study.</li>
+<li><strong>But changing old history breaks the prompt cache</strong>, which can make the bill go up. That is the next part.</li>
+</ul>
+<hr/>
+<h2 id="9-the-prompt-cache-why-some-changes-cost-so-much">9. The prompt cache: why some changes cost so much<a aria-label="Link to this section" class="heading-anchor" href="#9-the-prompt-cache-why-some-changes-cost-so-much"></a></h2>
+<p>This is the most important idea for a harness's cost, and the one most often misunderstood.</p>
+<h3 id="what-the-cache-is">What the cache is<a aria-label="Link to this section" class="heading-anchor" href="#what-the-cache-is"></a></h3>
+<p>Sending the whole request on every call would be very expensive. So model servers keep a <strong>prompt cache</strong>: they save their work on the last request. If the next request <strong>starts with the same text</strong>, the server reuses its saved work for that part and charges about <strong>1/10 of the normal price</strong> for it. With Anthropic's pricing, reading from the cache costs about 0.1× the normal input price, and saving new text into the cache costs about 1.25×. Saved work lasts about <strong>5 minutes</strong> by default, and each reuse restarts that clock.</p>
+<h3 id="the-one-rule">The one rule<a aria-label="Link to this section" class="heading-anchor" href="#the-one-rule"></a></h3>
+<blockquote>
+<p>The server compares this call with the last one, <strong>from the start</strong>, block by block. Blocks that match are cheap. At the <strong>first block that is different</strong>, the matching stops. From there to the end, <strong>every block is full price</strong>, even blocks that are the same text as before.</p>
+</blockquote>
+<p>The order is fixed: <strong>tools first, then instructions, then the messages</strong>.</p>
+<h3 id="example-1-adding-at-the-end-normal">Example 1: adding at the end (normal)<a aria-label="Link to this section" class="heading-anchor" href="#example-1-adding-at-the-end-normal"></a></h3>
+<pre class="diagram" tabindex="0"><code class="nohighlight">Call 3:  [TOOLS] [INSTRUCTIONS] [grep] [open file]
+Call 4:  [TOOLS] [INSTRUCTIONS] [grep] [open file] [web search]
+          cheap    cheap         cheap  cheap       NEW (full price)
+
+Full price this call: 2,450 tokens</code></pre>
+<h3 id="example-2-changing-the-start">Example 2: changing the start<a aria-label="Link to this section" class="heading-anchor" href="#example-2-changing-the-start"></a></h3>
+<p>At call 4, a new MCP server is connected. Its tool descriptions go into TOOLS, the first block.</p>
+<pre class="diagram" tabindex="0"><code class="nohighlight">Call 3:  [TOOLS]            [INSTRUCTIONS] [grep] [open file]
+Call 4:  [TOOLS + new tool] [INSTRUCTIONS] [grep] [open file] [web search]
+          CHANGED            paid again     paid   paid        new
+                             (same text, but after the change)
+
+Full price this call: 50,350 tokens</code></pre>
+<p>Same run, same step. The only difference is <strong>where</strong> the new text went.</p>
+<h3 id="why-a-change-stops-the-matching">Why a change stops the matching<a aria-label="Link to this section" class="heading-anchor" href="#why-a-change-stops-the-matching"></a></h3>
+<p>The server's saved work on each block depends on <strong>all the blocks before it</strong>, like a running total. The running total of 3, 5, 2 is 3, 8, 10. Change the first number to 4 and every total after it changes: 4, 9, 11. So after a change, nothing that follows can be reused.</p>
+<h3 id="three-things-people-mix-up">Three things people mix up<a aria-label="Link to this section" class="heading-anchor" href="#three-things-people-mix-up"></a></h3>
+<ul>
+<li><strong>Cheap is not skipped.</strong> The model still reads every block on every call. The cache only saves the server from redoing work.</li>
+<li><strong>Cheap still fills the space.</strong> Cached tokens count toward the context window.</li>
+<li><strong>The cache does not change the answer</strong>, only the price. Do not blame it for different runs.</li>
+</ul>
+<h3 id="four-scenarios-same-six-calls-made-up-example">Four scenarios, same six calls (made-up example)<a aria-label="Link to this section" class="heading-anchor" href="#four-scenarios-same-six-calls-made-up-example"></a></h3>
+<p>The "bill" below counts a cheap token as 1/10 of a full-price token, to keep the sums simple: <strong>bill = full-price tokens + cheap tokens ÷ 10</strong>.</p>
+<figure class="pv-figure hx-fig" id="fig-cache"><figcaption><strong>Figure 5.</strong> The four scenarios in the table below, call by call (made-up example).</figcaption></figure><div aria-label="Table, scrolls sideways" class="table-wrap is-wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What happens</th>
+<th>Tokens read</th>
+<th>Bill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Normal</td>
+<td>Only add at the end</td>
+<td>258,950</td>
+<td><strong>70,715</strong></td>
+</tr>
+<tr>
+<td>2. New tool added at the start (call 4)</td>
+<td>TOOLS changes; call 4 is all full price</td>
+<td>267,950</td>
+<td><strong>114,725</strong></td>
+</tr>
+<tr>
+<td>3. Same new tool added at the end (call 4)</td>
+<td>The description arrives as a tool result at the end, like tool search</td>
+<td>267,950</td>
+<td><strong>74,315</strong></td>
+</tr>
+<tr>
+<td>4. Old outputs hidden (from call 4)</td>
+<td>Each call swaps one old output for a note, changing a middle block</td>
+<td>235,290</td>
+<td><strong>80,472</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>What the table shows:</p>
+<ul>
+<li><strong>Scenarios 2 and 3 add exactly the same text.</strong> Only the position differs. At the start, the bill is about 40,000 higher.</li>
+<li><strong>Scenario 4 reads fewer tokens than Scenario 1 but costs more</strong>, because every call changes a block in the middle. In much longer runs, the smaller request can still win; that is exactly what researchers measure.</li>
+<li>In a normal run, <strong>each block is paid in full only once</strong>, the first time it is sent.</li>
+</ul>
+<h3 id="what-real-systems-and-studies-measured">What real systems and studies measured<a aria-label="Link to this section" class="heading-anchor" href="#what-real-systems-and-studies-measured"></a></h3>
+<ul>
+<li><strong>Real use is mostly cache.</strong> In 13.5 million real GitHub Copilot agent sessions, the cache hit rate averaged 90% within a turn, fell to 55% across turn boundaries (when a new user message starts a turn), and was only 8% after switching models. A study of about 4,300 real Claude Code and Codex sessions measured a 95.7% cache hit rate, with a median of about 119,000 repeated tokens per step against 875 new ones.</li>
+<li><strong>Fewer tokens can mean a higher bill.</strong> Shrinking tool outputs in Claude Code cut tool-output tokens by 38.4% but raised the bill by 6.8%, because cache writes and reads were most of the cost (<em>Token Reduction Is Not Cost Reduction</em>, 2026).</li>
+<li><strong>Adding or removing context mostly raises cost once the cache is priced in.</strong> Across more than 20,000 runs, adding retrieved code cut search commands by 18–34% but raised cost by 33–42%; removing old outputs raised cost by 38–116% at a one-tenth cache price (<em>Context Has a Price</em>, 2026).</li>
+<li><strong>Cache-aware history management works.</strong> Keeping the start of the request stable and removing old context in batches cut cost by 56–87% on two agent benchmarks (<em>TokenPilot</em>, 2026).</li>
+</ul>
+<h3 id="the-cache-lives-inside-the-loop">The cache lives inside the loop<a aria-label="Link to this section" class="heading-anchor" href="#the-cache-lives-inside-the-loop"></a></h3>
+<p>The cache is not one discount for the whole run. It is checked on <strong>every call</strong>, inside the loop. Whether a call is cheap depends on what changed since the call before. So a harness feature (adding tools, hiding old outputs, summaries, switching models) can only be judged by following the cache <strong>call by call</strong>, and by measuring <strong>cost per solved task</strong>, not tokens saved.</p>
+<hr/>
+<h2 id="10-guards-permissions-and-the-sandbox">10. Guards, permissions and the sandbox<a aria-label="Link to this section" class="heading-anchor" href="#10-guards-permissions-and-the-sandbox"></a></h2>
+<ul>
+<li>A <strong>guard</strong> (or <strong>permission</strong>) is a rule checked before an action runs. In the code above, <code>BLOCKED</code> refuses <code>rm -rf /</code>, <code>sudo</code>, <code>curl</code> and <code>wget</code>.</li>
+<li>A <strong>sandbox</strong> is a locked space where commands run, so they cannot harm the real machine. Docker containers are the common choice.</li>
+</ul>
+<p>In Claude Code, you write your own rules in <code>.claude/settings.json</code> <strong>(example)</strong>:</p>
+<pre class="code-block" data-lang="json" tabindex="0"><code class="language-json">{
+  "permissions": {
+    "allow": ["Bash(pytest:*)"],
+    "deny":  ["Bash(rm -rf:*)", "Read(./.env)"]
+  }
+}</code></pre>
+<ul>
+<li><code>allow</code>: the agent may run <code>pytest</code> without asking you each time, so it can test and fix itself.</li>
+<li><code>deny</code>: it may never run <code>rm -rf</code>, and may never read <code>.env</code>, a file that often holds passwords.</li>
+</ul>
+<p>The tool's harness gives you the <strong>mechanism</strong> (asking, allowing, blocking). Your settings file fills in the <strong>rules for your project</strong>, because the tool cannot know which files are secret or which commands are dangerous for you.</p>
+<p>What research found:</p>
+<ul>
+<li><strong>Auto-approving everything is dangerous.</strong> In a 2026 benchmark across six harnesses, auto-approve raised attack success from 29.2% to 95.6%. Network isolation and read-only mode blocked attacks but made the agent much less useful. Command allowlists cut attacks with a small loss of usefulness. About half of the safety mechanisms were off unless the user turned them on.</li>
+<li><strong>An open network can turn solving into copying.</strong> With internet access, an agent working on a benchmark bug can find and copy the real fix that was published later. SWE-Bench Pro V2 now blocks all network access except to the model.</li>
+</ul>
+<hr/>
+<h2 id="11-guides-and-sensors-steering-and-checking">11. Guides and sensors: steering and checking<a aria-label="Link to this section" class="heading-anchor" href="#11-guides-and-sensors-steering-and-checking"></a></h2>
+<p>Böckeler's article gives two simple words for the parts of a harness that shape quality:</p>
+<ul>
+<li><strong>Guides</strong> steer the agent <strong>before</strong> it acts. Examples: the rules file, skills, a project template.</li>
+<li><strong>Sensors</strong> check the work <strong>after</strong> it acts. Examples: tests, a linter, a code review.</li>
+</ul>
+<p>You need both. With only sensors, the agent keeps making the same mistake. With only guides, it never finds out whether it followed them.</p><figure class="pv-figure hx-fig" id="fig-guides"><figcaption><strong>Figure 6.</strong> Guides and sensors around one action. The steering loop is a person improving them.</figcaption></figure>
+<p>Each guide or sensor is one of two kinds:</p>
+<div aria-label="Table, scrolls sideways" class="table-wrap is-wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Run by</th>
+<th>Examples</th>
+<th>Speed and cost</th>
+<th>Same answer every time?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Computational</strong></td>
+<td>Normal code</td>
+<td>tests, linters, type checkers</td>
+<td>fast, almost free</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Inferential</strong></td>
+<td>An AI</td>
+<td>an AI code reviewer, "AI as judge"</td>
+<td>slower, costs tokens</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>linter</strong> is a program that reads code without running it and flags mistakes and messy style, such as an unused variable. It is a computational sensor.</p>
+<p><strong>A sensor wired in with a hook (example).</strong> A hook is a command the harness runs automatically at a point in the loop. This Claude Code setting runs the linter after every file edit and shows the result to the agent:</p>
+<pre class="code-block" data-lang="json" tabindex="0"><code class="language-json">{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write",
+        "hooks": [ { "type": "command", "command": "ruff check ." } ] }
+    ]
+  }
+}</code></pre>
+<p><strong>Write sensor messages for the agent.</strong> <code>line too long</code> is weak. <code>Line 88 is too long; split the condition like line 40</code> tells the agent exactly how to fix it. OpenAI's team built its linters this way.</p>
+<p><strong>The steering loop.</strong> When the agent makes the same mistake more than once, a person adds or improves a guide or sensor so it stops happening. Example: the agent keeps running the whole 20-minute test suite, so you add "run only the test file for the code you changed" to the rules file.</p>
+<p><strong>A cheap checker pays off.</strong> In a 2026 study, a read-only checker at the end of each run rejected 61% of invalid runs for under one cent per run.</p>
+<p><strong>What no sensor catches yet.</strong> If the agent misunderstands the bug and writes tests that match its own wrong fix, the tests pass, the linter is happy, and the fix is still wrong. Checking that a program <strong>behaves correctly</strong> is still mostly unsolved.</p>
+<hr/>
+<h2 id="12-stopping-rules-and-budgets">12. Stopping rules and budgets<a aria-label="Link to this section" class="heading-anchor" href="#12-stopping-rules-and-budgets"></a></h2>
+<p>The loop ends when one of these happens:</p>
+<ul>
+<li><strong>The model says it is done</strong>, by calling a <code>submit</code> tool or giving a final answer. mini-swe-agent has the model run a special echo command to signal it is done.</li>
+<li><strong>A step limit is hit</strong>, for example 250 steps in mini-swe-agent's SWE-bench setup.</li>
+<li><strong>A budget runs out</strong>: tokens or dollars.</li>
+<li><strong>The request no longer fits</strong> the context window, or an error happens.</li>
+</ul>
+<p>Step limits and budgets are harness settings like any other. A lower limit is cheaper but leaves more tasks unfinished.</p>
+<hr/>
+<h2 id="13-long-jobs-across-many-sessions">13. Long jobs across many sessions<a aria-label="Link to this section" class="heading-anchor" href="#13-long-jobs-across-many-sessions"></a></h2>
+<p>Big jobs, like building a full web app, do not fit in one <strong>session</strong> (one run of the agent until its context window is full). Each new session starts with no memory. Anthropic described a harness for this in November 2025.</p>
+<p><strong>The first session sets up files, and writes no app code.</strong> The main one is <code>feature_list.json</code>: 200+ features, all marked not done at the start. One entry looks like this (shortened):</p>
+<pre class="code-block" data-lang="json" tabindex="0"><code class="language-json">[
+  { "category": "functional",
+    "description": "New chat button creates a fresh conversation",
+    "steps": ["Click the 'New chat' button", "Verify a new conversation is created"],
+    "passes": false }
+]</code></pre>
+<ul>
+<li><code>claude-progress.txt</code>: a diary of what has been done.</li>
+<li><code>init.sh</code>: a script that starts the app.</li>
+<li>A first git commit (a saved snapshot of the code).</li>
+</ul>
+<p><strong>Every later session follows the same routine:</strong></p>
+<ol type="1">
+<li>Read the diary and the git history.</li>
+<li>Run <code>init.sh</code> and check the basics still work.</li>
+<li>Pick <strong>one</strong> feature that is still <code>false</code>.</li>
+<li>Build it, then test it like a real user in a browser.</li>
+<li>Only then set it to <code>true</code>; commit to git and update the diary.</li>
+</ol>
+<p>Why each piece is there: one feature per session stops the agent doing too much at once; the feature list stops it saying "done" too early; the diary and git tell a blank session what happened; browser testing stops it marking features done without real checks. They used JSON for the list because the model was less likely to rewrite or delete JSON than plain text.</p>
+<p><strong>A follow-up (March 2026)</strong> split the work between three agents: a <strong>planner</strong> that turns a short prompt into a spec, a <strong>generator</strong> that builds it, and an <strong>evaluator</strong> that clicks through the app and grades it strictly. On one app, a single agent took 20 minutes and $9; the full harness took 6 hours and $200 and produced a working app. Their key lesson: <strong>every part of a harness exists because of something the model cannot do alone, and these reasons go stale as models improve.</strong> After a newer model came out, they removed one of their own harness parts.</p>
+<hr/>
+<h2 id="14-what-a-harness-looks-like-in-files">14. What a harness looks like in files<a aria-label="Link to this section" class="heading-anchor" href="#14-what-a-harness-looks-like-in-files"></a></h2>
+<p>A harness is not one file. It is code plus settings plus instructions. Here are three real examples.</p>
+<h3 id="mini-swe-agent-the-simplest-well-known-harness">mini-swe-agent (the simplest well-known harness)<a aria-label="Link to this section" class="heading-anchor" href="#mini-swe-agent-the-simplest-well-known-harness"></a></h3>
+<p>From its README: about 100 lines of Python for the agent; bash is the only tool; no tool-call format (the model writes the command in plain text); a completely linear history; and each command runs in a fresh <code>subprocess.run</code>. Its settings live in a YAML file with the instruction templates, the step limit and the dollar limit, the sandbox (for example Docker), and the model to use.</p>
+<h3 id="swe-agent-a-richer-research-harness">SWE-agent (a richer research harness)<a aria-label="Link to this section" class="heading-anchor" href="#swe-agent-a-richer-research-harness"></a></h3>
+<p>Its current default settings file has this shape (from the repository's <code>config/default.yaml</code>):</p>
+<pre class="code-block" data-lang="yaml" tabindex="0"><code class="language-yaml">agent:
+  templates:                 # INSTRUCTIONS
+    system_template: ...
+    instance_template: ...
+    next_step_template: ...
+  tools:                     # TOOLS
+    bundles:
+      - path: tools/registry
+      - path: tools/edit_anthropic        # a file-editing tool
+      - path: tools/review_on_submit_m    # makes the agent review before submitting
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling              # uses the tool-call format
+  history_processors:        # HISTORY RULE
+    - type: cache_control                 # marks the last 2 messages for the prompt cache
+      last_n_messages: 2</code></pre>
+<h3 id="claude-code-a-closed-product">Claude Code (a closed product)<a aria-label="Link to this section" class="heading-anchor" href="#claude-code-a-closed-product"></a></h3>
+<p>The loop and built-in instructions are inside the program. Your layer is a set of files in your project:</p>
+<pre class="diagram" tabindex="0"><code class="nohighlight">my-project/
+├── CLAUDE.md                 ← your rules (a guide)
+├── .claude/settings.json     ← permissions (guards) and hooks (sensors)
+├── .claude/skills/           ← skills, loaded only when needed
+├── .mcp.json                 ← which MCP servers to connect (adds tools)
+└── tests/                    ← your tests (sensors)</code></pre>
+<h3 id="change-one-thing-and-it-is-a-different-harness">Change one thing, and it is a different harness<a aria-label="Link to this section" class="heading-anchor" href="#change-one-thing-and-it-is-a-different-harness"></a></h3>
+<div aria-label="Table, scrolls sideways" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Part changed</th>
+<th>What can happen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add "run the tests before submitting" to the instructions</td>
+<td>Instructions (a guide)</td>
+<td>Fewer wrong fixes, more steps</td>
+</tr>
+<tr>
+<td>Add a <code>web_search</code> tool</td>
+<td>Tools</td>
+<td>The agent may look up a fix instead of working it out</td>
+</tr>
+<tr>
+<td>Hide outputs older than 5 steps</td>
+<td>History rule</td>
+<td>Fewer tokens, but the cache breaks every call</td>
+</tr>
+<tr>
+<td>Step limit 250 → 50</td>
+<td>Stopping rule</td>
+<td>Cheaper, more unfinished tasks</td>
+</tr>
+<tr>
+<td>Allow internet in the sandbox</td>
+<td>Guard</td>
+<td>Possible copying of published fixes</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is how research compares harnesses: <strong>same model, same tasks, change one part, run several times, measure success and cost.</strong></p>
+<hr/>
+<h2 id="15-does-the-harness-matter">15. Does the harness matter?<a aria-label="Link to this section" class="heading-anchor" href="#15-does-the-harness-matter"></a></h2>
+<p>Short answer: switching harness usually changes <strong>success a little</strong> (often about as much as simply running again) but can change <strong>cost a lot</strong>. And some model–harness pairs fit badly, which can flip rankings.</p>
+<div aria-label="Table, scrolls sideways" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Study (2026)</th>
+<th>Setup</th>
+<th>What they found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>What Does a Harness Buy? Tokens, Mostly</em></td>
+<td>Claude Code, mini-swe-agent and OpenCode; 7 models</td>
+<td>No harness wins everywhere. Differences of 2–5 points, about the same as a re-run. Cost differences from under 10% up to 3–4×.</td>
+</tr>
+<tr>
+<td><em>Harness or Model?</em></td>
+<td>Each company's own harness vs a neutral one, same model, 256 private tasks</td>
+<td>Claude Opus 4.8: 48.8% vs 50.0%. GPT-5.5: 55.6% vs 54.4%. The neutral harness cost 1.2–1.6× more per solved task.</td>
+</tr>
+<tr>
+<td><em>Stop Comparing LLM Agents Without Disclosing the Harness</em></td>
+<td>3 harnesses × 3 models, 2 runs each</td>
+<td>Harness changes moved scores about 7.8× more than model changes; 6 of 9 model comparisons flipped order depending on the harness.</td>
+</tr>
+<tr>
+<td><em>Finding the Right Fit</em></td>
+<td>66 model–harness pairs</td>
+<td>On one benchmark, Claude led GPT by 7.94 points in one harness and trailed by 30.16 in another.</td>
+</tr>
+<tr>
+<td><em>Don't Blame the Large Language Model</em></td>
+<td>One model, 35 releases of one harness (Qwen Code)</td>
+<td>No clear rise in success (average 30.5%), but tokens per task rose from about 391,000 to 668,000.</td>
+</tr>
+<tr>
+<td><em>Beyond the Model</em></td>
+<td>Five harness parts added to mini-swe-agent; 10 models</td>
+<td>+7.37 and +6.21 points. Structured tools and task-specific helper agents helped most; history compression could hurt.</td>
+</tr>
+<tr>
+<td><em>Better Harnesses, Smaller Models</em></td>
+<td>Harnesses adapted automatically for small models</td>
+<td>The best small model reached 89.7% of a large model's score at 4% of the cost.</td>
+</tr>
+</tbody>
+</table></div>
+<p>What this means in practice:</p>
+<ul>
+<li><strong>Always name the harness</strong> when you report an agent's score.</li>
+<li><strong>Run more than once</strong> before claiming one harness is better.</li>
+<li><strong>Measure cost per solved task</strong>, because cost is where harnesses differ most.</li>
+<li>Harness updates can <strong>add cost without adding success</strong>.</li>
+</ul>
+<hr/>
+<h2 id="16-why-the-same-task-runs-differently-each-time">16. Why the same task runs differently each time<a aria-label="Link to this section" class="heading-anchor" href="#16-why-the-same-task-runs-differently-each-time"></a></h2>
+<p>Run one task three times with the same model and the same harness, and you can get three different runs.</p>
+<ul>
+<li><strong>Sampling.</strong> The model does not always pick its single most likely next word; it picks among several likely ones. How much variety it allows is set by the <strong>temperature</strong> (0 = almost always the top choice; 1.0 = more variety).</li>
+<li><strong>Snowball.</strong> A different command gives a different output, so the next request is different, and so is every request after it.</li>
+<li><strong>The environment.</strong> Network lookups, timeouts, the clock and flaky tests can give different results to the same command.</li>
+<li><strong>The server.</strong> Even at temperature 0, small differences in how the server processes requests can change results.</li>
+<li><strong>Not the cache.</strong> The cache changes the price, not the answer.</li>
+</ul>
+<p>What studies measured:</p>
+<ul>
+<li>In 60,000 runs on SWE-bench Verified, a score from a <strong>single run</strong> moved by 2.2 to 6.0 points depending on which run was picked, and by more than 1.5 points even at temperature 0. Runs split apart within the <strong>first few percent</strong> of their tokens (<em>On Randomness in Agentic Evals</em>).</li>
+<li>About <strong>54% of the spread</strong> in scores came from simply re-running the same setup, not from changing it (<em>Agents Are Systems, Not Models</em>).</li>
+<li>10.7% of passing runs were <strong>lucky passes</strong>: they passed, but the path was poor (<em>AgentLens</em>).</li>
+<li>A <strong>fixed plan format</strong> made 3 of 4 small-model setups fully repeatable and used fewer tokens (<em>Harness Engineering for Predictable Agentic Systems</em>), though only on made-up tasks.</li>
+</ul>
+<hr/>
+<h2 id="17-what-makes-a-harness-efficient-a-checklist">17. What makes a harness efficient: a checklist<a aria-label="Link to this section" class="heading-anchor" href="#17-what-makes-a-harness-efficient-a-checklist"></a></h2>
+<p>Each line comes from the evidence above. "Efficient" here means <strong>solving the task for the least cost per solved task</strong>, not using the fewest tokens.</p>
+<p><strong>What the model reads</strong></p>
+<ul class="task-list">
+<li><label><input disabled="" type="checkbox"/><strong>Keep the start of the request stable.</strong> Do not change tools or instructions in the middle of a run. A change at the start makes the whole call full price (Part 9).</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Only add to the end.</strong> Every edit to old history breaks the cache from that point.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>If you must change old history, do it rarely and in batches</strong>, not a little on every call.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Keep the tool list small.</strong> Load rarely used tools on demand (tool search), and add their descriptions at the end, not the start.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Cut long tool outputs</strong> before they enter the history; they are re-sent on every later call.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Prefer simple rules (hide or cut) over AI-written summaries</strong>; they are cheaper and as good in studies.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Keep the rules file short</strong>, like a table of contents that points to more.</label></li>
+</ul>
+<p><strong>What the agent can do</strong></p>
+<ul class="task-list">
+<li><label><input disabled="" type="checkbox"/><strong>Give strong models simple tools.</strong> Bash only, or a single run-code tool, was as good and cheaper in several studies.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Design tools for the model</strong>: small, clear, single-purpose tools made runs more consistent.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Remember that each tool changes behavior.</strong> A web-search tool can turn solving into copying.</label></li>
+</ul>
+<p><strong>Checking the work</strong></p>
+<ul class="task-list">
+<li><label><input disabled="" type="checkbox"/><strong>Use fast, computational sensors first</strong> (tests, linters, type checks) on every change; save AI reviewers for later.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Write sensor messages that say how to fix the problem.</strong></label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Add a cheap final checker</strong>; one study's read-only checker caught 61% of invalid runs for under one cent.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Do not let the agent judge itself only</strong>; a separate, strict evaluator is more reliable.</label></li>
+</ul>
+<p><strong>Safety</strong></p>
+<ul class="task-list">
+<li><label><input disabled="" type="checkbox"/><strong>Never auto-approve everything.</strong> Use allowlists and denylists, and block the network when copying would be cheating.</label></li>
+</ul>
+<p><strong>Long jobs</strong></p>
+<ul class="task-list">
+<li><label><input disabled="" type="checkbox"/><strong>Use a progress file and one task per session</strong> instead of one giant history.</label></li>
+</ul>
+<p><strong>Measuring</strong></p>
+<ul class="task-list">
+<li><label><input disabled="" type="checkbox"/><strong>Measure cost per solved task, with real cache pricing.</strong></label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Run each task several times</strong>; one run is not enough.</label></li>
+<li><label><input disabled="" type="checkbox"/><strong>Re-check old harness parts when the model changes</strong>; some stop being needed.</label></li>
+</ul>
+<hr/>
+<h2 id="18-harnesses-that-improve-themselves">18. Harnesses that improve themselves<a aria-label="Link to this section" class="heading-anchor" href="#18-harnesses-that-improve-themselves"></a></h2>
+<p>The fastest-growing research area. The model stays the same; another AI (or a search method) edits the harness, runs it, and keeps what helps.</p><figure class="pv-figure hx-fig" id="fig-evolve"><figcaption><strong>Figure 7.</strong> The cycle repeats; only the harness changes between rounds.</figcaption></figure>
+<div aria-label="Table, scrolls sideways" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What it changes</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Darwin Gödel Machine</em> (2025)</td>
+<td>The agent rewrites its own code; keeps a family tree of versions</td>
+<td>SWE-bench 20.0% → 50.0%</td>
+</tr>
+<tr>
+<td><em>Agentic Harness Engineering</em> (2026)</td>
+<td>Edits harness files and checks each edit's predicted effect</td>
+<td>Terminal-Bench 2: 69.7% → 77.0%; gains came from tools, the code around tool calls, and memory, not the system prompt</td>
+</tr>
+<tr>
+<td><em>DarwinX</em> (2026)</td>
+<td>A population of harnesses; only versions that do not get worse are kept</td>
+<td>Terminal-Bench 2.1: 83.2%; about +17 points on average across 4 benchmarks</td>
+</tr>
+<tr>
+<td><em>MILO</em> (2026)</td>
+<td>Rewrites whole harnesses and evolves the search itself</td>
+<td>Terminal-Bench 2.1: 86.1%, with 26% fewer tokens than its starting harness</td>
+</tr>
+<tr>
+<td><em>HarnessMM</em> (2026)</td>
+<td>Reuses decisions the agent already made</td>
+<td>Same 90.82% success, tokens per task 66.72k → 47.02k</td>
+</tr>
+<tr>
+<td><em>LongCapHarness</em> (2026)</td>
+<td>A strong AI builds harnesses for long reading tasks; a small model uses them, no training</td>
+<td>Llama3-8B on HELMET: 15.14 → 79.32</td>
+</tr>
+<tr>
+<td><em>Harnesses Can Be Compositional Generalizers</em> (2026)</td>
+<td>Trains a model inside a harness that splits big problems into small calls</td>
+<td>Training on short tasks worked on tasks 2–64× longer; 26.9% better on average with about 2× fewer tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A warning.</strong> When harness evolution was compared with simply giving a plain agent the same budget to try more times, evolution did <strong>not</strong> win on Terminal-Bench 2.1, though it did win on two other benchmarks. Some studies also leaked test answers into the search. Ask for equal budgets and unseen tasks before trusting a claim (<em>Rethinking the Evaluation of Harness Evolution</em>).</p>
+<hr/>
+<h2 id="19-a-short-history-of-harnesses">19. A short history of harnesses<a aria-label="Link to this section" class="heading-anchor" href="#19-a-short-history-of-harnesses"></a></h2>
+<div aria-label="Table, scrolls sideways" class="table-wrap is-wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Milestone</th>
+<th>What it added</th>
+<th>Problem it solved</th>
+<th>What it left open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>ReAct</td>
+<td>Think → act → observe, repeated</td>
+<td>Models could reason or act, not both</td>
+<td>Tools for real code</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>SWE-agent</td>
+<td>Tools designed for the model (viewer, search, editing, tests)</td>
+<td>Models got lost in raw shell output</td>
+<td>Built for weaker models</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>CodeAct, OpenHands</td>
+<td>Actions as code; an open platform with a sandbox</td>
+<td>Rigid tool calls; no shared platform</td>
+<td>Cost</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Agentless</td>
+<td>No loop: find → fix → check</td>
+<td>Cost and unpredictability (32% of SWE-bench Lite at $0.70)</td>
+<td>Less flexible</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>mini-swe-agent</td>
+<td>~100 lines, bash only</td>
+<td>Showed strong models need little harness (over 74% Verified)</td>
+<td>No memory or extra checks</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Claude Code, Codex CLI</td>
+<td>Permissions, hooks, MCP, skills, helper agents, summaries</td>
+<td>Daily real-world use</td>
+<td>Closed cores, hard to study</td>
+</tr>
+<tr>
+<td>2025–26</td>
+<td>Long-running harnesses</td>
+<td>Progress files, feature lists, planner / builder / checker</td>
+<td>Memory across sessions</td>
+<td>Mostly web apps</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Tool search, harness engineering</td>
+<td>On-demand tools; guides and sensors</td>
+<td>Tool lists eating the request; trust without review</td>
+<td>Measuring harness quality</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Definitions and comparisons</td>
+<td>11 harness jobs; controlled comparisons</td>
+<td>No shared vocabulary; unfair comparisons</td>
+<td>Which parts help, and why</td>
+</tr>
+<tr>
+<td>2025–26</td>
+<td>Self-improving harnesses</td>
+<td>AI edits the harness</td>
+<td>Hand-tuning</td>
+<td>Fair evaluation; cost of the search</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pattern: <strong>each harness covered a weakness of the models of its time.</strong> As models improved, simpler harnesses often did just as well.</p>
+<hr/>
+<h2 id="20-what-is-still-unknown">20. What is still unknown<a aria-label="Link to this section" class="heading-anchor" href="#20-what-is-still-unknown"></a></h2>
+<p>I searched for each question below and read the closest papers. "Partly answered" means some work exists but a clear piece is missing.</p>
+<div aria-label="Table, scrolls sideways" class="table-wrap is-wide" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Status</th>
+<th>What exists</th>
+<th>What is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much does the cache save or lose, call by call, when a harness changes old content?</td>
+<td>Partly answered</td>
+<td><em>Context Has a Price</em>; Copilot and TraceLab measurements</td>
+<td>Adding or changing <strong>tools</strong> mid-run</td>
+</tr>
+<tr>
+<td>Does loading tools on demand beat loading all of them, on coding benchmarks with cache pricing?</td>
+<td>Partly answered</td>
+<td>Tool recommendation study (vs a fixed 100-tool list)</td>
+<td>A direct test against loading all tools on SWE-bench-style tasks</td>
+</tr>
+<tr>
+<td>How does adding one tool change the agent's path, step by step?</td>
+<td>Partly answered</td>
+<td><em>The Devil Is in the Interface</em> (tool design changes steps and tokens)</td>
+<td>Adding a web-search tool and tracing whether the agent looks up fixes</td>
+</tr>
+<tr>
+<td>How much do repeat runs differ?</td>
+<td>Answered</td>
+<td><em>On Randomness in Agentic Evals</em>; <em>Agents Are Systems, Not Models</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Which harness parts cause that difference?</td>
+<td>Open (searched)</td>
+<td>Plan format, on small models and made-up tasks</td>
+<td>Real harness parts on real coding tasks</td>
+</tr>
+<tr>
+<td>Can a cheap early score judge a harness without full runs?</td>
+<td>Partly answered</td>
+<td><em>EarlyEval</em> predicts pass or fail from early steps (89–97% accuracy)</td>
+<td>Using it to score harness candidates</td>
+</tr>
+<tr>
+<td>Does harness search beat simpler methods?</td>
+<td>Partly answered</td>
+<td>Not on Terminal-Bench 2.1; yes on two others</td>
+<td>The same check on SWE-bench-style tasks</td>
+</tr>
+<tr>
+<td>How do we check that a fix behaves correctly?</td>
+<td>Open</td>
+<td>Cheap final checkers help</td>
+<td>A reliable method</td>
+</tr>
+<tr>
+<td>How do we measure how good a harness is?</td>
+<td>Open</td>
+<td>Named as needed by several authors</td>
+<td>A shared measure, like test coverage for tests</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="21-glossary-from-a-to-z">21. Glossary from A to Z<a aria-label="Link to this section" class="heading-anchor" href="#21-glossary-from-a-to-z"></a></h2>
+<ul>
+<li><strong>Agent</strong>: a model plus a harness, working step by step until a task is done.</li>
+<li><strong>AGENTS.md / CLAUDE.md</strong>: a project rules file the harness adds to the model's instructions.</li>
+<li><strong>Benchmark</strong>: a fixed set of tasks used to score agents. <strong>SWE-bench Verified</strong> is a set of real GitHub bugs; <strong>Terminal-Bench</strong> is a set of command-line tasks; <strong>HELMET</strong> and <strong>RULER</strong> test reading very long inputs.</li>
+<li><strong>Budget</strong>: a limit on tokens or money; when it runs out, the harness stops the run.</li>
+<li><strong>Cache (prompt cache)</strong>: the server's saved work on the start of the last request. Matching blocks from the start cost about 1/10 of the normal price.</li>
+<li><strong>Cache break</strong>: a change to something already sent. From that point to the end, everything is full price again.</li>
+<li><strong>Call</strong>: one request to the model and its reply. A run has many calls.</li>
+<li><strong>Compaction</strong>: replacing old history with a summary written by the model.</li>
+<li><strong>Computational check</strong>: a check run by normal code, like tests or a linter. Fast, cheap, same answer every time.</li>
+<li><strong>Context (request)</strong>: everything the model reads in one call: tools, instructions, task and history.</li>
+<li><strong>Context window</strong>: the most tokens one request can hold.</li>
+<li><strong>Dynamic tools</strong>: tools whose list is learned while the harness runs, like MCP tools. The list can change.</li>
+<li><strong>Evaluation harness</strong>: the program that grades a finished run. It is not the harness that runs the agent.</li>
+<li><strong>Guard (permission)</strong>: a rule checked before an action runs, like "never run <code>rm -rf</code>".</li>
+<li><strong>Guide</strong>: anything that steers the agent before it acts, like a rules file or a skill.</li>
+<li><strong>Harness (scaffold)</strong>: everything around the model: loop, instructions, tools, history rules, guards, checks, stopping rules.</li>
+<li><strong>History</strong>: the running record of every earlier step in the run.</li>
+<li><strong>Hook</strong>: a command the harness runs automatically at a point in the loop, such as after every edit.</li>
+<li><strong>Inferential check</strong>: a check run by an AI, like an AI code reviewer. Smarter, slower, can vary.</li>
+<li><strong>Instructions (system prompt)</strong>: the harness's fixed text at the start of every request.</li>
+<li><strong>Linter</strong>: a program that reads code without running it and flags mistakes and messy style.</li>
+<li><strong>Loop</strong>: build the request, call the model, run its tool, add the result, repeat until done.</li>
+<li><strong>Masking</strong>: hiding old tool outputs behind a short note to make the request smaller.</li>
+<li><strong>MCP (Model Context Protocol)</strong>: a standard way to connect outside tools to a harness, through MCP servers.</li>
+<li><strong>Model</strong>: the AI that reads and writes text. It cannot act on its own.</li>
+<li><strong>Pass rate (resolve rate)</strong>: the share of tasks the agent solves; "pass@1" means solved on the first try.</li>
+<li><strong>Observation</strong>: what a tool returned, as the model sees it (often shortened).</li>
+<li><strong>Rerun noise</strong>: the difference in results when you simply run the same setup again.</li>
+<li><strong>Sandbox</strong>: a locked space where commands run, so they cannot harm the real machine.</li>
+<li><strong>Sensor</strong>: anything that checks the work after the agent acts, like tests or a linter.</li>
+<li><strong>Session</strong>: one run of the agent, from its first call until it stops or its context window is full.</li>
+<li><strong>Skill</strong>: a folder of instructions; only its name and short description are sent until the model uses it.</li>
+<li><strong>Static tools</strong>: tools written into the harness's code; the same list every run.</li>
+<li><strong>Step limit</strong>: the most steps the harness allows before stopping.</li>
+<li><strong>Sub-agent (helper agent)</strong>: a second agent the main one starts for a side job, with its own separate request.</li>
+<li><strong>Temperature</strong>: how much variety the model allows when picking its next word.</li>
+<li><strong>Token</strong>: a small piece of text, about ¾ of a word. Models are priced per token.</li>
+<li><strong>Tool</strong>: an action the harness can do for the model, like running a command.</li>
+<li><strong>Tool call / tool result</strong>: the model's request to use a tool / the output sent back.</li>
+<li><strong>Tool schema</strong>: a tool's description in JSON: its name, what it does, and its inputs.</li>
+<li><strong>Tool search</strong>: sending only a few tools plus a search tool, and adding other tool descriptions at the end when the model asks.</li>
+<li><strong>Trajectory</strong>: the full record of one run, step by step.</li>
+<li><strong>Verification</strong>: proving the change works, not just saying it does.</li>
+</ul>
+<hr/>
+<h2 id="22-sources">22. Sources<a aria-label="Link to this section" class="heading-anchor" href="#22-sources"></a></h2>
+<p>Every number in this guide comes from one of these pages (read in November 2026). Numbers labeled <strong>(made-up example)</strong> are invented to teach an idea.</p>
+<p><strong>Practice and products</strong></p>
+<ul>
+<li>Anthropic, <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" rel="noopener noreferrer" target="_blank">Effective harnesses for long-running agents</a> (Nov 2025)</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" rel="noopener noreferrer" target="_blank">Harness design for long-running apps</a> (Mar 2026)</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/advanced-tool-use" rel="noopener noreferrer" target="_blank">Advanced tool use</a> and <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" rel="noopener noreferrer" target="_blank">Code execution with MCP</a></li>
+<li>Anthropic docs, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener noreferrer" target="_blank">Prompt caching</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" rel="noopener noreferrer" target="_blank">Tool use</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools" rel="noopener noreferrer" target="_blank">MCP specification: Tools</a></li>
+<li>OpenAI, <a href="https://openai.com/index/harness-engineering/" rel="noopener noreferrer" target="_blank">Harness engineering</a> (Feb 2026)</li>
+<li>Birgitta Böckeler, <a href="https://martinfowler.com/articles/harness-engineering.html" rel="noopener noreferrer" target="_blank">Harness engineering for coding agent users</a> (Apr 2026)</li>
+<li><a href="https://github.com/SWE-agent/mini-swe-agent" rel="noopener noreferrer" target="_blank">mini-swe-agent</a> and <a href="https://raw.githubusercontent.com/SWE-agent/SWE-agent/main/config/default.yaml" rel="noopener noreferrer" target="_blank">SWE-agent default config</a></li>
+</ul>
+<p><strong>Classic harness papers</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629" rel="noopener noreferrer" target="_blank">ReAct</a> · <a href="https://arxiv.org/abs/2405.15793" rel="noopener noreferrer" target="_blank">SWE-agent</a> · <a href="https://arxiv.org/abs/2402.01030" rel="noopener noreferrer" target="_blank">CodeAct</a> · <a href="https://arxiv.org/abs/2407.16741" rel="noopener noreferrer" target="_blank">OpenHands</a> · <a href="https://arxiv.org/abs/2407.01489" rel="noopener noreferrer" target="_blank">Agentless</a></li>
+</ul>
+<p><strong>Definitions and studies of many harnesses</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2605.13357" rel="noopener noreferrer" target="_blank">AI Harness Engineering</a> · <a href="https://arxiv.org/abs/2609.00006" rel="noopener noreferrer" target="_blank">Anatomy of eleven harnesses</a> · <a href="https://arxiv.org/abs/2610.07639" rel="noopener noreferrer" target="_blank">HarnessSecurity-Bench</a></li>
+</ul>
+<p><strong>Does the harness matter?</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2610.04433" rel="noopener noreferrer" target="_blank">What Does a Harness Buy?</a> · <a href="https://arxiv.org/abs/2609.11987" rel="noopener noreferrer" target="_blank">Harness or Model?</a> · <a href="https://arxiv.org/abs/2605.23950" rel="noopener noreferrer" target="_blank">Stop Comparing LLM Agents Without Disclosing the Harness</a> · <a href="https://arxiv.org/abs/2610.00917" rel="noopener noreferrer" target="_blank">Finding the Right Fit</a> · <a href="https://arxiv.org/abs/2608.26218" rel="noopener noreferrer" target="_blank">Same Model, Different Harness</a> · <a href="https://arxiv.org/abs/2609.20804" rel="noopener noreferrer" target="_blank">An Empirical Study of Harness Design</a> · <a href="https://arxiv.org/abs/2609.32459" rel="noopener noreferrer" target="_blank">Beyond the Model</a> · <a href="https://arxiv.org/abs/2607.03691" rel="noopener noreferrer" target="_blank">Don't Blame the Large Language Model</a> · <a href="https://arxiv.org/abs/2607.08938" rel="noopener noreferrer" target="_blank">Better Harnesses, Smaller Models</a></li>
+</ul>
+<p><strong>Context, tools, cache and cost</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2508.21433" rel="noopener noreferrer" target="_blank">The Complexity Trap</a> · <a href="https://arxiv.org/abs/2607.12161" rel="noopener noreferrer" target="_blank">Token Reduction Is Not Cost Reduction</a> · <a href="https://arxiv.org/abs/2611.22238" rel="noopener noreferrer" target="_blank">Context Has a Price</a> · <a href="https://arxiv.org/abs/2606.17016" rel="noopener noreferrer" target="_blank">TokenPilot</a> · <a href="https://arxiv.org/abs/2608.00101" rel="noopener noreferrer" target="_blank">Agentic Coding in the Wild (Copilot)</a> · <a href="https://arxiv.org/abs/2606.30560" rel="noopener noreferrer" target="_blank">TraceLab</a> · <a href="https://arxiv.org/abs/2604.22750" rel="noopener noreferrer" target="_blank">How Do AI Agents Spend Your Money?</a> · <a href="https://arxiv.org/abs/2609.30725" rel="noopener noreferrer" target="_blank">Cost-Inefficient Behaviors</a> · <a href="https://arxiv.org/abs/2607.10569" rel="noopener noreferrer" target="_blank">execute_code only</a> · <a href="https://arxiv.org/abs/2608.11386" rel="noopener noreferrer" target="_blank">The Devil Is in the Interface</a> · <a href="https://arxiv.org/abs/2610.23707" rel="noopener noreferrer" target="_blank">Tool Recommendation for Multi-Step Agents</a> · <a href="https://arxiv.org/abs/2610.26632" rel="noopener noreferrer" target="_blank">When the harness decides success</a> · <a href="https://arxiv.org/abs/2609.20474" rel="noopener noreferrer" target="_blank">How Do Agent Harnesses Create Value?</a></li>
+</ul>
+<p><strong>Trusting results</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2602.07150" rel="noopener noreferrer" target="_blank">On Randomness in Agentic Evals</a> · <a href="https://arxiv.org/abs/2610.01618" rel="noopener noreferrer" target="_blank">Agents Are Systems, Not Models</a> · <a href="https://arxiv.org/abs/2605.12925" rel="noopener noreferrer" target="_blank">AgentLens</a> · <a href="https://arxiv.org/abs/2608.26197" rel="noopener noreferrer" target="_blank">Predictable Agentic Systems</a> · <a href="https://arxiv.org/abs/2610.24206" rel="noopener noreferrer" target="_blank">SWE-Bench Pro V2</a> · <a href="https://arxiv.org/abs/2609.02783" rel="noopener noreferrer" target="_blank">EarlyEval</a></li>
+</ul>
+<p><strong>Harnesses that improve themselves</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2505.22954" rel="noopener noreferrer" target="_blank">Darwin Gödel Machine</a> · <a href="https://arxiv.org/abs/2604.25850" rel="noopener noreferrer" target="_blank">Agentic Harness Engineering</a> · <a href="https://arxiv.org/abs/2608.07545" rel="noopener noreferrer" target="_blank">DarwinX</a> · <a href="https://arxiv.org/abs/2609.38349" rel="noopener noreferrer" target="_blank">MILO</a> · <a href="https://arxiv.org/abs/2610.32813" rel="noopener noreferrer" target="_blank">HarnessMM</a> · <a href="https://arxiv.org/abs/2611.10463" rel="noopener noreferrer" target="_blank">LongCapHarness</a> · <a href="https://arxiv.org/abs/2611.28298" rel="noopener noreferrer" target="_blank">Language Model Harnesses Can Be Compositional Generalizers</a> · <a href="https://arxiv.org/abs/2607.12227" rel="noopener noreferrer" target="_blank">Rethinking the Evaluation of Harness Evolution</a></li>
+</ul>
+
+
+<h2 id="more-papers-to-read">More papers to read<a class="heading-anchor" href="#more-papers-to-read" aria-label="Link to this section"></a></h2>
+<p>I started from a list of 96 papers from 2026 that mention harnesses, gathered from <a href="https://www.dair.ai/" target="_blank" rel="noopener noreferrer">DAIR.AI</a>'s paper roundups, and kept the 43 that help most in understanding how harnesses work. I left out papers where the harness is only a side topic, papers that apply a harness to one narrow area without a general lesson, papers already discussed above, and papers that repeat an idea already on the list. Each line says in plain words what the paper does; numbers are taken from the paper's abstract.</p>
+<h3 id="papers-1">Start here: the big picture<a class="heading-anchor" href="#papers-1" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">Four papers that explain what a harness is and how people describe it.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2605.26112" target="_blank" rel="noopener noreferrer">From Model Scaling to System Scaling: Scaling the Harness in Agentic AI</a> <span class="reading-date">arXiv, May 2026</span><span class="reading-why">Argues that future progress will depend as much on the system around the model as on the model, and lists what harness benchmarks should measure besides final success.</span></li>
+<li><a href="https://arxiv.org/abs/2605.18747" target="_blank" rel="noopener noreferrer">Code as Agent Harness</a> <span class="reading-date">arXiv, May 2026</span><span class="reading-why">A survey that sorts harness work into three layers: the interface, the mechanisms (planning, memory, tools, feedback), and setups with many agents.</span></li>
+<li><a href="https://arxiv.org/abs/2603.25723" target="_blank" rel="noopener noreferrer">Natural-Language Agent Harnesses</a> <span class="reading-date">arXiv, Mar 2026</span><span class="reading-why">Writes a harness's rules as an editable plain-language document; task results were comparable to the same harness written as code.</span></li>
+<li><a href="https://arxiv.org/abs/2609.26891" target="_blank" rel="noopener noreferrer">Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity</a> <span class="reading-date">arXiv, Sep 2026</span><span class="reading-why">Tests how far a harness that is little more than the agent loop can go; the agent writes its own memory and self-improvement as code.</span></li>
+</ul>
+<h3 id="papers-2">Does the harness matter, and how do we measure it?<a class="heading-anchor" href="#papers-2" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">More studies in the spirit of Parts 15, 17 and 20.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2607.06906" target="_blank" rel="noopener noreferrer">The Harness Effect: How Orchestration Design Sets the Token Economics of Enterprise Agentic AI</a> <span class="reading-date">arXiv, Jul 2026</span><span class="reading-why">Same six models, two harnesses, 22 enterprise tasks: the harness cut cost per task by 41% while task quality stayed about the same.</span></li>
+<li><a href="https://arxiv.org/abs/2605.26731" target="_blank" rel="noopener noreferrer">It&#x27;s Not the Capability: Harness Sensitivity Is Non-Monotone Across LLM Agent Tiers</a> <span class="reading-date">arXiv, May 2026</span><span class="reading-why">In 432 runs with six models, a stricter harness hurt one model and helped another. How much a harness helped depended on the model, not simply on how strong it was.</span></li>
+<li><a href="https://arxiv.org/abs/2605.29682" target="_blank" rel="noopener noreferrer">Scaling Laws for Agent Harnesses via Effective Feedback Compute</a> <span class="reading-date">arXiv, May 2026</span><span class="reading-why">Proposes counting only useful feedback, not raw tokens or dollars, to describe how a harness turns spending into results.</span></li>
+<li><a href="https://arxiv.org/abs/2607.28802" target="_blank" rel="noopener noreferrer">Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures</a> <span class="reading-date">arXiv, Jul 2026</span><span class="reading-why">A list of 41 agent failure types. Each one says where the fix belongs: the model, the harness, the environment, or the benchmark and its grader.</span></li>
+<li><a href="https://arxiv.org/abs/2608.23670" target="_blank" rel="noopener noreferrer">Automata from Agent Traces: Failure and Next-Step Prediction</a> <span class="reading-date">arXiv, Aug 2026</span><span class="reading-why">Turns many recorded agent runs into one small state machine; the shape of the agents' behavior seemed to come more from the harness than from the model.</span></li>
+</ul>
+<h3 id="papers-3">Tools, search and the history<a class="heading-anchor" href="#papers-3" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">Follow-ups to Parts 4 to 6 and 8: what the model reads, and how tools and history are handled.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2605.15184" target="_blank" rel="noopener noreferrer">Is Grep All You Need? How Agent Harnesses Reshape Agentic Search</a> <span class="reading-date">arXiv, May 2026</span><span class="reading-why">On 116 questions about long chat histories, grep search usually beat embedding (meaning-based) search inside Claude Code, Codex, Gemini CLI and a custom harness. Scores still depended strongly on which harness was used.</span></li>
+<li><a href="https://arxiv.org/abs/2610.41172" target="_blank" rel="noopener noreferrer">Context as Infrastructure: Knowledge Compilation for Retrieval in Agentic Systems with Harnesses</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">With only keyword search (BM25 and grep), a search harness answered 85% of the hard search questions in BrowseComp-Plus. What remained was a context problem: the loop repeated searches and filled the history with unused text.</span></li>
+<li><a href="https://arxiv.org/abs/2607.20064" target="_blank" rel="noopener noreferrer">PRO-LONG: Programmatic Memory Enables Long-Horizon Reasoning</a> <span class="reading-date">arXiv, Jul 2026</span><span class="reading-why">Keeps the complete interaction log and gives the agent code tools to search it when needed.</span></li>
+<li><a href="https://arxiv.org/abs/2606.02373" target="_blank" rel="noopener noreferrer">Harness-1: Reinforcement Learning for Search Agents with State-Externalizing Harnesses</a> <span class="reading-date">arXiv, Jun 2026</span><span class="reading-why">Moves bookkeeping (what was found, what was checked) out of the model and into the harness; the model keeps only the search decisions.</span></li>
+<li><a href="https://arxiv.org/abs/2610.02163" target="_blank" rel="noopener noreferrer">AutoCompact: Learning When to Compact Context in Long-Horizon Coding Agents</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Trains the coding agent itself to decide when to compact its history and what to keep.</span></li>
+<li><a href="https://arxiv.org/abs/2610.28601" target="_blank" rel="noopener noreferrer">Evolving Agent Interfaces</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">A second agent studies the runs of working agents and builds better tools and interfaces for them; on OSWorld V2 the same model scored 3.8 times higher.</span></li>
+<li><a href="https://arxiv.org/abs/2610.21412" target="_blank" rel="noopener noreferrer">JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Hands simple choices, such as which tool to call next, to a small decision model; on familiar tasks this made agents 81.1&ndash;89.0% cheaper.</span></li>
+</ul>
+<h3 id="papers-4">Rules files and instructions<a class="heading-anchor" href="#papers-4" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">A follow-up to Part 7.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2608.11727" target="_blank" rel="noopener noreferrer">Harness-IF: Evaluating Instruction Following Across Instruction Surfaces in Coding Agents</a> <span class="reading-date">arXiv, Aug 2026</span><span class="reading-why">Tests whether coding agents follow rules placed in system prompts, project files, and tool and skill descriptions. Every model did worse on rules that go against its usual habits.</span></li>
+</ul>
+<h3 id="papers-5">Guards and checks<a class="heading-anchor" href="#papers-5" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">Follow-ups to Parts 10 and 11.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2610.34577" target="_blank" rel="noopener noreferrer">Rethinking Verification in Agent Harnesses</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Studies when to check an agent's work, who should check it, and how a check leads to a fix.</span></li>
+<li><a href="https://arxiv.org/abs/2610.00972" target="_blank" rel="noopener noreferrer">VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Checks the claims from several runs against evidence; agreement between runs can hide errors.</span></li>
+<li><a href="https://arxiv.org/abs/2609.39982" target="_blank" rel="noopener noreferrer">Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents</a> <span class="reading-date">arXiv, Sep 2026</span><span class="reading-why">Samples several shell commands and checks them before running one, because one bad command, such as a wrong package install, can leave the environment in a worse state.</span></li>
+<li><a href="https://arxiv.org/abs/2610.38620" target="_blank" rel="noopener noreferrer">Think Before You Act: Decision Gate for LLM Agents</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Adds an independent check between the agent and its tools before an action runs.</span></li>
+</ul>
+<h3 id="papers-6">Long jobs<a class="heading-anchor" href="#papers-6" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">Follow-ups to Part 13: agents that work for a long time.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2609.01481" target="_blank" rel="noopener noreferrer">Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement</a> <span class="reading-date">arXiv, Sep 2026</span><span class="reading-why">Wraps an existing coding harness in plan, code and test loops so agents can keep building software for days.</span></li>
+<li><a href="https://arxiv.org/abs/2610.07832" target="_blank" rel="noopener noreferrer">Harness Engineering for Software Engineering via Modular Executable Dev-Primitives</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">For long tasks in large repositories, pairs each part of the repository with its own model; beat matched baseline harnesses by 12.4% on average across four software engineering benchmarks.</span></li>
+</ul>
+<h3 id="papers-7">Harnesses that improve themselves<a class="heading-anchor" href="#papers-7" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">More work in the area of Part 18. Read the last four, which are warnings, before trusting the others.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener noreferrer">AutoHarness: improving LLM agents by automatically synthesizing a code harness</a> <span class="reading-date">arXiv, Feb 2026</span><span class="reading-why">An early example: Gemini-2.5-Flash writes its own code harness, which blocked every illegal move in 145 text games and let it beat the larger Gemini-2.5-Pro.</span></li>
+<li><a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener noreferrer">Meta-Harness: End-to-End Optimization of Model Harnesses</a> <span class="reading-date">arXiv, Mar 2026</span><span class="reading-why">Searches over harness code with an agent that can read the code, scores and traces of every earlier attempt.</span></li>
+<li><a href="https://arxiv.org/abs/2606.09498" target="_blank" rel="noopener noreferrer">Self-Harness: Harnesses That Improve Themselves</a> <span class="reading-date">arXiv, Jun 2026</span><span class="reading-why">The agent improves its own harness in three steps: find its weak spots, propose small edits, and keep an edit only after regression tests (re-running tasks that already worked) pass.</span></li>
+<li><a href="https://arxiv.org/abs/2611.02079" target="_blank" rel="noopener noreferrer">ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost</a> <span class="reading-date">arXiv, Nov 2026</span><span class="reading-why">Tunes a harness for quality and cost together, and applies the cost preference only when picking the final harness.</span></li>
+<li><a href="https://arxiv.org/abs/2609.20519" target="_blank" rel="noopener noreferrer">SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness</a> <span class="reading-date">arXiv, Sep 2026</span><span class="reading-why">Harness changes found by automated search cut recorded token traffic by 44.7&ndash;49.0% at similar performance.</span></li>
+<li><a href="https://arxiv.org/abs/2608.02276" target="_blank" rel="noopener noreferrer">Harness-R1: Learning to Edit Executable Runtime Harnesses from Agent Failure Trajectories</a> <span class="reading-date">arXiv, Aug 2026</span><span class="reading-why">Trains a separate model whose job is to edit the harness, using failed agent runs.</span></li>
+<li><a href="https://arxiv.org/abs/2611.00463" target="_blank" rel="noopener noreferrer">Exo: An Architecture for Self-Improving Systems at Runtime</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">A runtime where the agent revises its harness while it works, with a protected layer that keeps the history.</span></li>
+<li><a href="https://arxiv.org/abs/2608.23552" target="_blank" rel="noopener noreferrer">Prime Agent: A Self-Improving RLM Harness</a> <span class="reading-date">arXiv, Aug 2026</span><span class="reading-why">An open-source self-improving harness for long tasks, built around a Python session that stays open between steps (a REPL).</span></li>
+<li><a href="https://arxiv.org/abs/2607.13285" target="_blank" rel="noopener noreferrer">Harness Handbook: Making Evolving Agent Harnesses Readable,Navigable, and Editable</a> <span class="reading-date">arXiv, Jul 2026</span><span class="reading-why">Before you change a large harness you must find the code behind each behavior; this paper builds that map automatically.</span></li>
+<li><a href="https://arxiv.org/abs/2609.24972" target="_blank" rel="noopener noreferrer">RRSI: Regularized Recursive Self-Improvement of Agent Harnesses</a> <span class="reading-date">arXiv, Sep 2026</span><span class="reading-why">Warning: self-improving harnesses can overfit: big gains on the tasks they evolved on can shrink or vanish on new benchmarks. Adds limits on how the harness may change, which reduces this.</span></li>
+<li><a href="https://arxiv.org/abs/2611.10787" target="_blank" rel="noopener noreferrer">Trustworthy Recursive Self-Improvement with Statistical Guarantees</a> <span class="reading-date">arXiv, Nov 2026</span><span class="reading-why">Warning: a gate that keeps any change with a higher score accepted a worse harness 45.59% of the time; a statistical test cut that to 2.78% (see Part 16).</span></li>
+<li><a href="https://arxiv.org/abs/2608.19013" target="_blank" rel="noopener noreferrer">Harness Continual Learning: Continual Adaptation Beyond Model Parameters</a> <span class="reading-date">arXiv, Aug 2026</span><span class="reading-why">Warning: a harness edit can break behavior that used to work, even when the model is frozen. The paper calls this harness-level forgetting.</span></li>
+<li><a href="https://arxiv.org/abs/2610.25858" target="_blank" rel="noopener noreferrer">Are Self-Evolving Agents Continual Learners?</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Warning: tested three self-improving methods, including Meta-Harness, on task streams that change over time; methods that edit a shared prompt or workspace overwrote what they had learned earlier.</span></li>
+</ul>
+<h3 id="papers-8">Training the model together with its harness<a class="heading-anchor" href="#papers-8" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">Part 18 touches on this: work that trains the model inside, or around, its harness.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2607.21557" target="_blank" rel="noopener noreferrer">OpenForgeRL: Train Harness-native Agents in Any Environment</a> <span class="reading-date">arXiv, Jul 2026</span><span class="reading-why">Trains agents inside the real harnesses they are deployed with; some harnesses were much harder to learn in than others.</span></li>
+<li><a href="https://arxiv.org/abs/2610.29458" target="_blank" rel="noopener noreferrer">Harness Scaling for Generalizable Agentic Reinforcement Learning</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Trains with many different harnesses, so the model works in harnesses it has not seen.</span></li>
+<li><a href="https://arxiv.org/abs/2610.22791" target="_blank" rel="noopener noreferrer">Self-Evolving Coding Agents via Harness-Policy Optimization</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">Improves the harness and the model together, because a harness tuned for one model version may not suit the next.</span></li>
+<li><a href="https://arxiv.org/abs/2610.02858" target="_blank" rel="noopener noreferrer">Harness-Aware Distillation for Small Language Model Agents</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">When shrinking an agent into a small model, focuses the teaching on what the harness cannot provide.</span></li>
+<li><a href="https://arxiv.org/abs/2609.24974" target="_blank" rel="noopener noreferrer">Harness-Zero: Harness Distillation via Agent-as-Harness</a> <span class="reading-date">arXiv, Sep 2026</span><span class="reading-why">Asks whether what a specialized harness does can be trained into the model itself.</span></li>
+</ul>
+<h3 id="papers-9">Beyond coding<a class="heading-anchor" href="#papers-9" aria-label="Link to this section"></a></h3>
+<p class="reading-intro">Two papers that apply harness ideas to a robot and to the agent&#x27;s working environment.</p>
+<ul class="reading-list">
+<li><a href="https://arxiv.org/abs/2610.42141" target="_blank" rel="noopener noreferrer">RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory</a> <span class="reading-date">arXiv, Oct 2026</span><span class="reading-why">A coding model rewrites the control code around a frozen robot policy; success on unseen scenes rose from 9.7% to 43.3% with no weight changes.</span></li>
+<li><a href="https://arxiv.org/abs/2611.07372" target="_blank" rel="noopener noreferrer">EnvOpt: Automated Optimization for Agent Environments</a> <span class="reading-date">arXiv, Nov 2026</span><span class="reading-why">Besides the model and the harness, optimizes the environment the agent works in, for example a shared Slack workspace.</span></li>
+</ul>
+<h2 id="update-log">Update log<a class="heading-anchor" href="#update-log" aria-label="Link to this section"></a></h2>
+<ul class="update-log">
+<li><strong>November 29, 2026.</strong> First version: 22 parts, 7 figures, and a reading list of 43 papers.</li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; Copyright 2025 Zahidul Haque Alvi -- A special thanks to <a href="https://github.com/eaplatanios/eaplatanios.github.io" target="_blank" rel="noopener noreferrer">Anthony Platanios</a> for making the template publicly available.
+  </footer>
+
+  <!-- Core JavaScript Files -->
+  <script src="/assets/js/jquery.min.js" type="text/javascript"></script>
+  <script src="/assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="/assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="/assets/js/mdb.min.js" type="text/javascript"></script>
+  <script src="/assets/js/common.js"></script>
+
+  <!-- Scrolling Progress Bar -->
+  <script type="text/javascript">
+    $(document).ready(function() {
+      var navbarHeight = $('#navbar').outerHeight(true);
+      $('body').css({ 'padding-top': navbarHeight });
+      $('progress-container').css({ 'padding-top': navbarHeight });
+      var progressBar = $('#progress');
+      progressBar.css({ 'top': navbarHeight });
+      var getMax = function() { return $(document).height() - $(window).height(); }
+      var getValue = function() { return $(window).scrollTop(); }
+      if ('max' in document.createElement('progress')) {
+        progressBar.attr({ max: getMax() });
+        progressBar.attr({ value: getValue() });
+        $(document).on('scroll', function() {
+          progressBar.attr({ value: getValue() });
+        });
+        $(window).resize(function() {
+          var navbarHeight = $('#navbar').outerHeight(true);
+          $('body').css({ 'padding-top': navbarHeight });
+          $('progress-container').css({ 'padding-top': navbarHeight });
+          progressBar.css({ 'top': navbarHeight });
+          progressBar.attr({ max: getMax(), value: getValue() });
+        });
+      } else {
+        var max = getMax(), value, width;
+        var getWidth = function() {
+          value = getValue();
+          width = (value/max) * 100;
+          width = width + '%';
+          return width;
+        }
+        var setWidth = function() { progressBar.css({ width: getWidth() }); };
+        setWidth();
+        $(document).on('scroll', setWidth);
+        $(window).on('resize', function() {
+          max = getMax();
+          setWidth();
+        });
+      }
+    });
+  </script>
+
+  <!-- Code Syntax Highlighting -->
+  <script src="/assets/js/highlight.pack.js"></script>
+  <script src="/assets/js/highlight-yaml.min.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+
+  <!-- Figures and the side table of contents -->
+  <script src="/assets/js/paper-viz.js"></script>
+  <script src="/assets/js/harness-figures.js"></script>
+
+</body>
+</html>

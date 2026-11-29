@@ -16,6 +16,7 @@ Personal academic website for Zahidul Haque Alvi.
 - `teaching/index.html` — Teaching experience
 - `blog/index.html` — Blog listing (loads posts from `/blog.json`)
 - `blog/*.html` — Individual blog post pages
+- `blog/harness-a-to-z.html` — long guide post; guide text must stay word-for-word identical to the author's markdown source (only wrappers, figures, the living-guide note, the reading list and the update log are added around it). Figures in `assets/js/harness-figures.js` (built on `paper-viz.js`; token numbers are the guide's own made-up example), YAML highlighting from `assets/js/highlight-yaml.min.js` (loaded on this page only). The page widens `.content` and shows a sticky side contents list at >= 1200px.
 - `assets/` — CSS, JS, fonts, images
 - `projects/multitask_peft/`, `projects/peft_review/` — paper pages with interactive figures: shared helpers in `assets/js/paper-viz.js` + `assets/css/paper-viz.css`, data and figure code in `assets/js/multitask-peft-figures.js` and `assets/js/peft-review-figures.js` (every value cites its table/figure in the paper)
 
