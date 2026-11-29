@@ -8,10 +8,10 @@
 
   const COL = {
     amber: '#fbbf24', blue: '#3987e5', blueSoft: '#7fb0ee', green: '#199e70', orange: '#d95926',
-    red: '#d03b3b', grey: '#5b5b58', line: 'rgba(255, 255, 255, 0.18)', text: '#f0efec',
+    red: '#c43535', grey: '#5b5b58', line: 'rgba(255, 255, 255, 0.18)', text: '#f0efec',
     text2: '#c3c2b7', muted: '#898781', box: '#1d1d1c',
   };
-  const NARROW = 560;
+  const NARROW = 620;
   const fmt = (n) => n.toLocaleString('en-US');
 
   /* shared pieces */
@@ -33,6 +33,8 @@
       mode = narrow;
       plot.textContent = '';
       draw(plot, narrow);
+      const drawn = plot.querySelector('svg');
+      if (drawn) drawn.classList.toggle('is-narrow', narrow);
     };
     render();
     window.addEventListener('resize', render);
@@ -57,17 +59,48 @@
     return t;
   }
 
-  // a box with a bold first line and plain lines under it
+  // a box with a bold first line and plain lines under it; optional icon (above, or left when narrow) and step number
   function box(s, x, y, w, h, lines, o) {
     const opts = o || {};
     const g = svg('g', { class: 'hx-box' }, s);
     const rect = svg('rect', { x, y, width: w, height: h, rx: 6, fill: opts.fill || COL.box,
       stroke: opts.stroke || COL.line, 'stroke-width': 1.3 }, g);
     const lh = opts.lh || 17;
-    const top = y + (h - lh * lines.length) / 2 + 12;
-    lines.forEach((ln, i) => text(g, x + w / 2, top + i * lh, ln, { anchor: 'middle', size: i ? (opts.fs || 12) : (opts.fs0 || 13),
+    let cx = x + w / 2;
+    let top = y + (h - lh * lines.length) / 2 + 12;
+    if (opts.icon) {
+      const size = 24;
+      let iy = y + (h - size) / 2;
+      let ix = x + 12;
+      if (opts.iconLeft) {
+        cx = x + 44 + (w - 52) / 2;
+      } else {
+        const groupTop = y + (h - (size + 8 + lh * lines.length)) / 2;
+        iy = groupTop;
+        ix = cx - size / 2;
+        top = groupTop + size + 8 + 12;
+      }
+      svg('image', { href: `/assets/img/icons/${opts.icon}.png`, x: ix, y: iy, width: size, height: size }, g);
+    }
+    lines.forEach((ln, i) => text(g, cx, top + i * lh, ln, { anchor: 'middle', size: i ? (opts.fs || 12) : (opts.fs0 || 13),
       weight: i ? 400 : 600, fill: i ? COL.text2 : COL.text }));
+    if (opts.num) {
+      const big = opts.iconLeft || opts.fs0 > 13;
+      svg('circle', { cx: x + 2, cy: y + 2, r: big ? 11 : 10, fill: COL.box, stroke: COL.amber, 'stroke-width': 1.5 }, g);
+      text(g, x + 2, y + (big ? 6.5 : 6), String(opts.num), { anchor: 'middle', size: big ? 13 : 11, weight: 700, fill: COL.amber });
+    }
     return { g, rect };
+  }
+
+  // dark or light text, whichever reads better on the given background
+  function ink(bg) {
+    const lum = (hex) => {
+      const c = hex.replace('#', '').match(/../g).map((v) => parseInt(v, 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const l = lum(bg);
+    return (l + 0.05) / (lum('#10100f') + 0.05) > (lum('#f0efec') + 0.05) / (l + 0.05) ? '#10100f' : COL.text;
   }
 
   function arrow(s, d, id, o) {
@@ -164,12 +197,13 @@
   /* Figure 2: the agent loop (Part 2) */
 
   const LOOP = [
-    ['1. Build the request', 'tools, instructions,', 'task, history'],
-    ['2. Call the model', 'it asks for a tool,', 'or says it is done'],
-    ['3. Check and run', 'safety check, then', 'run the tool'],
-    ['4. Add the result', 'add it to the history'],
-    ['5. Done?', 'no: go again', 'yes: hand in the fix'],
+    ['Build the request', 'tools, instructions,', 'task, history'],
+    ['Call the model', 'it asks for a tool,', 'or says it is done'],
+    ['Check and run', 'safety check, then', 'run the tool'],
+    ['Add the result', 'add it to the history'],
+    ['Done?', 'no: go again', 'yes: hand in the fix'],
   ];
+  const LOOP_ICONS = ['memo', 'robot', 'shield', 'scroll', 'check-mark-button'];
 
   function loop(fig) {
     let active = 0;
@@ -201,7 +235,7 @@
     }
     responsive(fig, (plot, narrow) => {
       const W = narrow ? 320 : 700;
-      const H = narrow ? 470 : 296;
+      const H = narrow ? 470 : 322;
       const s = canvas(plot, W, H, 'The agent loop: build the request, call the model, check and run, add the result, then done or go again.',
         'loop-head', COL.muted);
       const m = svg('marker', { id: 'loop-head-on', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7,
@@ -214,14 +248,15 @@
         paths = ['M188,78 L188,100', 'M188,174 L188,196', 'M188,270 L188,292', 'M188,366 L188,388',
           'M72,427 L30,427 L30,43 L68,43'];
       } else {
-        pos = [[8, 14], [252, 14], [496, 14], [496, 200], [8, 200]];
-        paths = ['M204,54 L248,54', 'M448,54 L492,54', 'M594,94 L594,196', 'M496,240 L208,240', 'M106,200 L106,98'];
+        pos = [[8, 14], [252, 14], [496, 14], [496, 214], [8, 214]];
+        paths = ['M204,64 L248,64', 'M448,64 L492,64', 'M594,114 L594,210', 'M496,264 L208,264', 'M106,214 L106,118'];
       }
       const bw = narrow ? 232 : 196;
-      const bh = narrow ? 70 : 80;
+      const bh = narrow ? 70 : 100;
       const arrows = paths.map((d) => arrow(s, d, 'loop-head'));
-      const big = narrow ? { fs0: 14, fs: 13.5, lh: 18 } : {};
-      const boxes = LOOP.map((lines, i) => box(s, pos[i][0], pos[i][1], bw, bh, lines, big));
+      const big = narrow ? { fs0: 14, fs: 13.5, lh: 18, iconLeft: true } : {};
+      const boxes = LOOP.map((lines, i) => box(s, pos[i][0], pos[i][1], bw, bh, lines,
+        { ...big, icon: LOOP_ICONS[i], num: i + 1 }));
       parts = { boxes, arrows };
       paint();
     });
@@ -409,7 +444,7 @@
 
       const [ex, ew, ey] = L.end;
       const newBlock = svg('g', { class: 'pv-fade' }, s);
-      svg('rect', { x: ex, y: ey, width: ew, height: L.rowH, rx: 4, fill: '#8a6a1a' }, newBlock);
+      svg('rect', { x: ex, y: ey, width: ew, height: L.rowH, rx: 4, fill: '#c99a2a' }, newBlock);
       text(newBlock, ex + ew / 2, ey + L.rowH / 2 + 4, 'web_search',
         { anchor: 'middle', size: L.fs, fill: '#1b1404', mono: true, weight: 600 });
       const endLabel = text(s, L.endLabel[0], L.endLabel[1], 'at the end of the history',
@@ -524,7 +559,7 @@
             note: b.note ? `${st.name}. ${b.note}` : st.name }), CACHE_SCALE);
           node.classList.toggle('is-again', b.state === 'again');
           node.classList.toggle('is-changed', b.state === 'changed');
-          node.style.color = COL.text;
+          node.style.color = ink(st.color);
           node.style.transitionDelay = animate && !REDUCED ? `${ri * 70 + bi * 45}ms` : '0ms';
           painted.push([node, st.color]);
         });
@@ -552,40 +587,49 @@
   function flowLoop(fig, spec) {
     responsive(fig, (plot, narrow) => {
       const W = narrow ? 320 : 700;
-      const H = narrow ? (spec.loop ? 402 : 370) : 204;
+      const H = narrow ? 466 : 226;
       const id = `${fig.id}-head`;
+      const on = `${fig.id}-head-on`;
       const s = canvas(plot, W, H, spec.label, id, COL.muted);
-      const pos = narrow ? [[60, 8], [60, 126], [60, 244]] : [[8, 14], [252, 14], [496, 14]];
+      const m = svg('marker', { id: on, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7,
+        markerHeight: 7, orient: 'auto-start-reverse' }, s.querySelector('defs'));
+      svg('path', { d: 'M0,0 L10,5 L0,10 z', fill: COL.amber }, m);
+      const step = { flow: true, color: COL.amber };
+      // the steering loop is a person, not a step, so it keeps the grey arrow
+      const back = spec.fork ? { flow: true } : step;
+      const backId = spec.fork ? id : on;
+      const pos = narrow ? [[60, 8], [60, 150], [60, 292]] : [[8, 14], [252, 14], [496, 14]];
       const bw = narrow ? 240 : 196;
-      const bh = narrow ? 88 : 96;
+      const bh = narrow ? 112 : 118;
       if (narrow) {
-        arrow(s, 'M180,96 L180,122', id, { flow: true });
-        arrow(s, 'M180,214 L180,240', id, { flow: true });
+        arrow(s, 'M180,120 L180,146', on, step);
+        arrow(s, 'M180,262 L180,288', on, step);
         if (spec.fork) {
           // the steering loop feeds both guides and sensors
-          arrow(s, 'M60,356 L24,356 L24,52 L56,52', id, { flow: true });
-          arrow(s, 'M24,288 L56,288', id, { flow: true });
+          arrow(s, 'M60,428 L24,428 L24,64 L56,64', backId, back);
+          arrow(s, 'M24,348 L56,348', backId, back);
         } else {
-          arrow(s, 'M60,288 L24,288 L24,52 L56,52', id, { flow: true });
+          arrow(s, 'M60,348 L24,348 L24,64 L56,64', backId, back);
         }
       } else {
-        arrow(s, 'M204,62 L248,62', id, { flow: true });
-        arrow(s, 'M448,62 L492,62', id, { flow: true });
+        arrow(s, 'M204,73 L248,73', on, step);
+        arrow(s, 'M448,73 L492,73', on, step);
         if (spec.fork) {
-          arrow(s, 'M350,156 L350,140 L106,140 L106,114', id, { flow: true });
-          arrow(s, 'M350,140 L594,140 L594,114', id, { flow: true });
+          arrow(s, 'M350,178 L350,160 L106,160 L106,136', backId, back);
+          arrow(s, 'M350,160 L594,160 L594,136', backId, back);
         } else {
-          arrow(s, 'M594,110 L594,146 L106,146 L106,114', id, { flow: true });
+          arrow(s, 'M594,132 L594,166 L106,166 L106,136', backId, back);
         }
       }
       (spec.arrowLabels || []).forEach((lab, i) => {
-        if (narrow) text(s, 190, i ? 232 : 114, lab, { size: 13, fill: COL.muted });
-        else text(s, i ? 470 : 226, 54, lab, { anchor: 'middle', size: 11, fill: COL.muted });
+        if (narrow) text(s, 190, i ? 280 : 138, lab, { size: 13, fill: COL.muted });
+        else text(s, i ? 470 : 226, 65, lab, { anchor: 'middle', size: 12, fill: COL.muted });
       });
       const big = narrow ? { fs0: 14, fs: 13.5, lh: 19 } : {};
-      spec.boxes.forEach((b, i) => box(s, pos[i][0], pos[i][1], bw, bh, b.lines, { stroke: b.color, ...big }));
+      spec.boxes.forEach((b, i) => box(s, pos[i][0], pos[i][1], bw, bh, b.lines,
+        { stroke: b.color, ...big, icon: b.icon, num: i + 1 }));
       if (spec.loop) {
-        const ly = narrow ? 362 : 172;
+        const ly = narrow ? 434 : 192;
         const lx = narrow ? 160 : 350;
         text(s, lx, ly, spec.loop[0], { anchor: 'middle', size: narrow ? 14 : 12.5, weight: 600, fill: COL.text });
         if (spec.loop[1]) text(s, lx, ly + (narrow ? 20 : 18), spec.loop[1], { anchor: 'middle', size: narrow ? 13 : 11.5, fill: COL.text2 });
@@ -610,18 +654,18 @@
       arrowLabels: ['before', 'after'],
       fork: true,
       boxes: [
-        { lines: ['1. Guides', 'steer the agent before it acts', 'the rules file, skills,', 'a project template'], color: COL.blue },
-        { lines: ['2. The agent acts'], color: COL.amber },
-        { lines: ['3. Sensors', 'check the work after it acts', 'tests, a linter,', 'a code review'], color: COL.green },
+        { lines: ['Guides', 'steer the agent before it acts', 'the rules file, skills,', 'a project template'], color: COL.blue, icon: 'memo' },
+        { lines: ['The agent acts'], color: COL.amber, icon: 'robot' },
+        { lines: ['Sensors', 'check the work after it acts', 'tests, a linter,', 'a code review'], color: COL.green, icon: 'test-tube' },
       ],
       loop: ['The steering loop', 'a person adds or improves a guide or sensor'],
     });
     run('fig-evolve', flowLoop, {
       label: 'Another AI or a search method edits the harness, runs it, and keeps what helps; the model stays the same.',
       boxes: [
-        { lines: ['1. Edits the harness', 'another AI', '(or a search method)'], color: COL.blue },
-        { lines: ['2. Runs it'], color: COL.amber },
-        { lines: ['3. Keeps what helps'], color: COL.green },
+        { lines: ['Edits the harness', 'another AI', '(or a search method)'], color: COL.blue, icon: 'pencil' },
+        { lines: ['Runs it'], color: COL.amber, icon: 'test-tube' },
+        { lines: ['Keeps what helps'], color: COL.green, icon: 'check-mark-button' },
       ],
       loop: ['The model stays the same'],
     });

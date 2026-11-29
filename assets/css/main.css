@@ -14165,7 +14165,7 @@ pre, code { font-family: 'Source Code Pro', monospace; font-weight: normal; font
 .hljs-title, .hljs-name { color: #f0c674; }
 
 /*color: fg_comment*/
-.hljs-comment, .hljs-meta, .hljs-meta .hljs-keyword { color: #707880; }
+.hljs-comment, .hljs-meta, .hljs-meta .hljs-keyword { color: #868e96; }
 
 /*color: fg_red*/
 .hljs-number, .hljs-symbol, .hljs-literal, .hljs-deletion, .hljs-link { color: #cc6666; }
@@ -14188,3 +14188,10 @@ pre, code { font-family: 'Source Code Pro', monospace; font-weight: normal; font
 .hljs-emphasis { font-style: italic; }
 
 .hljs-strong { font-weight: bold; }
+
+/* dark scrollbars and controls, no seam on short pages, focus rings for the keyboard only */
+:root { color-scheme: dark; }
+body { min-height: 100vh; }
+button:focus:not(:focus-visible) { outline: none; }
+.navbar .navbar-toggler:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+footer a { color: #8a5a00 !important; }

@@ -64,6 +64,7 @@
   overflow: hidden;
 }
 .pv-seg button {
+  min-width: 24px;
   background: transparent;
   border: 0;
   color: var(--pv-text-2);

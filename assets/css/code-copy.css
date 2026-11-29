@@ -1,6 +1,9 @@
 /* Copy buttons for blog code blocks (assets/js/code-copy.js). */
 .code-wrap { position: relative; margin: 20px 0; }
-.code-wrap > pre { margin: 0 !important; }
+.code-wrap > pre { margin: 0 !important; padding-top: 34px !important; }
+.article-body pre { scrollbar-color: rgba(251, 191, 36, 0.25) transparent; }
+/* let the focusable pre scroll, not the inner code */
+.article-body pre code { overflow: visible !important; }
 .code-copy {
   position: absolute;
   top: 8px;

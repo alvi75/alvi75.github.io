@@ -42,7 +42,7 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 48px; }
 .side-toc > ol { border-left: 1px solid rgba(251, 191, 36, 0.15); }
 .side-toc li a {
   display: block;
-  padding: 3px 0 3px 12px;
+  padding: 4px 0 4px 12px;
   margin-left: -1px;
   border-left: 2px solid transparent;
   font: 0.78rem/1.4 'Roboto', sans-serif;
