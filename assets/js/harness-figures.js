@@ -168,7 +168,7 @@
     ['2. Call the model', 'it asks for a tool,', 'or says it is done'],
     ['3. Check and run', 'safety check, then', 'run the tool'],
     ['4. Add the result', 'add it to the history'],
-    ['Done?', 'no: go again', 'yes: hand in the fix'],
+    ['5. Done?', 'no: go again', 'yes: hand in the fix'],
   ];
 
   function loop(fig) {
@@ -610,18 +610,18 @@
       arrowLabels: ['before', 'after'],
       fork: true,
       boxes: [
-        { lines: ['Guides', 'steer the agent before it acts', 'the rules file, skills,', 'a project template'], color: COL.blue },
-        { lines: ['The agent acts'], color: COL.amber },
-        { lines: ['Sensors', 'check the work after it acts', 'tests, a linter,', 'a code review'], color: COL.green },
+        { lines: ['1. Guides', 'steer the agent before it acts', 'the rules file, skills,', 'a project template'], color: COL.blue },
+        { lines: ['2. The agent acts'], color: COL.amber },
+        { lines: ['3. Sensors', 'check the work after it acts', 'tests, a linter,', 'a code review'], color: COL.green },
       ],
       loop: ['The steering loop', 'a person adds or improves a guide or sensor'],
     });
     run('fig-evolve', flowLoop, {
       label: 'Another AI or a search method edits the harness, runs it, and keeps what helps; the model stays the same.',
       boxes: [
-        { lines: ['edits the harness', 'another AI', '(or a search method)'], color: COL.blue },
-        { lines: ['runs it'], color: COL.amber },
-        { lines: ['keeps what helps'], color: COL.green },
+        { lines: ['1. Edits the harness', 'another AI', '(or a search method)'], color: COL.blue },
+        { lines: ['2. Runs it'], color: COL.amber },
+        { lines: ['3. Keeps what helps'], color: COL.green },
       ],
       loop: ['The model stays the same'],
     });
