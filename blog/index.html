@@ -123,6 +123,9 @@
       .blog-card .read-btn:hover {
         color: #60a5fa !important;
       }
+
+      .rss-link { font-size: 0.85rem; margin: 6px 0 0; }
+      .rss-link a { text-decoration: none; }
   </style>
 
   <title>Zahidul Haque Alvi | Blog</title>
@@ -143,6 +146,7 @@
   <link rel="stylesheet" href="/assets/css/academicons.min.css">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="canonical" href="/blog/">
+  <link rel="alternate" type="application/rss+xml" title="Zahidul Haque Alvi — Blog" href="/feed.xml">
 </head>
 <body>
   <!-- Header -->
@@ -210,6 +214,7 @@
 
   <h1>Blog</h1>
   <h6>Technical Guides and Research Notes</h6>
+  <p class="rss-link"><a href="/feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS feed</a></p>
 
   <div id="blog-posts" class="mt-4 pt-2">
     <!-- Cards are rendered by JS from blog.json -->

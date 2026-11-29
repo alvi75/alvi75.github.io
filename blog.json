@@ -3,6 +3,7 @@
     "title": "Harness A to Z: How an Efficient AI Agent Harness Works",
     "author": "Md. Zahidul Haque Alvi",
     "date": "November 2026",
+    "published": "2026-11-29",
     "venue": "AURA Lab — William & Mary",
     "description": "Everything around the model, in plain words: the agent loop, tools, MCP, history, the prompt cache, safety rules, checks, and what research says makes a harness efficient.",
     "link": "blog/harness-a-to-z.html"
@@ -11,6 +12,7 @@
     "title": "Pre-training T5 for Code: A Step-by-Step Guide",
     "author": "Md. Zahidul Haque Alvi",
     "date": "April 2026",
+    "published": "2026-04-11",
     "venue": "AURA Lab — William & Mary",
     "description": "A complete walkthrough of pre-training a T5 model from scratch for code tasks — covering tokenizer training, span corruption, embedding initialization, and checkpoint management.",
     "link": "blog/pretraining-t5-for-code.html"

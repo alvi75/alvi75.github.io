@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zahidul Haque Alvi — Blog</title>
+    <link>https://alvi75.github.io/blog/</link>
+    <description>Technical guides and research notes.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://alvi75.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Harness A to Z: How an Efficient AI Agent Harness Works</title>
+      <link>https://alvi75.github.io/blog/harness-a-to-z.html</link>
+      <guid isPermaLink="true">https://alvi75.github.io/blog/harness-a-to-z.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Everything around the model, in plain words: the agent loop, tools, MCP, history, the prompt cache, safety rules, checks, and what research says makes a harness efficient.</description>
+    </item>
+    <item>
+      <title>Pre-training T5 for Code: A Step-by-Step Guide</title>
+      <link>https://alvi75.github.io/blog/pretraining-t5-for-code.html</link>
+      <guid isPermaLink="true">https://alvi75.github.io/blog/pretraining-t5-for-code.html</guid>
+      <pubDate>Sat, 11 Apr 2026 00:00:00 +0000</pubDate>
+      <description>A complete walkthrough of pre-training a T5 model from scratch for code tasks — covering tokenizer training, span corruption, embedding initialization, and checkpoint management.</description>
+    </item>
+  </channel>
+</rss>
