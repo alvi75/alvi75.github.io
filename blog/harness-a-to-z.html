@@ -661,16 +661,16 @@
 
         <div class="pv-tldr living-note">
           <div class="pv-tldr-label">A course and a living review</div>
-          <p>This page is a short course on agent harnesses and a living review of the research on them. It is
+          <p>This blog is a short course on agent harnesses and a living review of the research on them. It is
           meant to be read in order, in three steps:</p>
           <ol class="course-path">
-            <li><a href="#chapter-1"><strong>Learn how a harness works.</strong></a> Chapter 1: the loop, tools,
+            <li><a href="#chapter-1"><strong>Learn how a harness works.</strong></a> Section 1: the loop, tools,
             history, the prompt cache, checks, and what makes a harness efficient.</li>
-            <li><a href="#chapter-2"><strong>See what the research found.</strong></a> Chapters 2 to 11: how 50 papers
-            from 2026 were chosen, then the papers by topic. Each chapter links to the Parts of Chapter 1 it builds on.</li>
-            <li><a href="#chapter-12"><strong>Look things up.</strong></a> Chapter 12 lists every paper in one table.
-            The glossary (Part 21) and the sources (Part 22) are at the end of Chapter 1; Parts are its numbered
-            sections.</li>
+            <li><a href="#chapter-2"><strong>See what the research found.</strong></a> Sections 2 to 11: how 50 papers
+            from 2026 were chosen, then the papers by topic. Each section links to the Parts of Section 1 it builds on.</li>
+            <li><a href="#chapter-12"><strong>Look things up.</strong></a> Section 12 lists every paper in one table.
+            The glossary (Part 21) and the sources (Part 22) close Section 1, which is
+            split into Parts 1 to 22.</li>
           </ol>
           <p>I will keep adding papers and sections as the field grows, and every change is listed in the
           <a href="#update-log">update log</a> at the end. Last updated: November 29, 2026.</p>
@@ -678,7 +678,7 @@
 
         <!-- Article Body -->
         <div class="article-body">
-<h2 class="chapter" data-toc-label="1. How a harness works" id="chapter-1"><span class="chapter-num">Chapter 1</span> How a harness works<a aria-label="Link to this section" class="heading-anchor" href="#chapter-1"></a></h2>
+<h2 class="chapter" data-toc-label="1. How a harness works" id="chapter-1"><span class="chapter-num">Section 1</span> How a harness works<a aria-label="Link to this section" class="heading-anchor" href="#chapter-1"></a></h2>
 <p>An AI coding agent is two things: a <strong>model</strong> and a <strong>harness</strong>. The model is the AI that reads and writes text. The harness is everything else: the loop that keeps it working, the tools it can use, what it reads on every step, the safety rules, the checks, and when it stops.</p>
 <p>People usually talk about the model. But in 2026, study after study found that the harness changes the <strong>cost</strong> of a run a lot, sometimes changes <strong>who wins</strong> a comparison, and decides whether the result can be <strong>trusted</strong>.</p>
 <p>This guide explains the whole harness from A to Z, in plain words, with real code and real numbers. You do not need to know anything about agents to read it. Every term is explained the first time it appears, and there is a glossary at the end.</p>
@@ -1791,9 +1791,9 @@ Full price this call: 50,350 tokens</code></pre>
 </ul>
 
 
-<h2 id="chapter-2" class="chapter" data-toc-label="2. How the papers were chosen"><span class="chapter-num">Chapter 2</span> How the papers were chosen<a class="heading-anchor" href="#chapter-2" aria-label="Link to this section"></a></h2>
-<p>Chapters 3 to 11 work like a small systematic literature review: a fixed set of papers, chosen by
-stated rules, each read and summarised in the same way. This chapter explains how.</p>
+<h2 id="chapter-2" class="chapter" data-toc-label="2. How the papers were chosen"><span class="chapter-num">Section 2</span> How the papers were chosen<a class="heading-anchor" href="#chapter-2" aria-label="Link to this section"></a></h2>
+<p>Sections 3 to 11 work like a small systematic literature review: a fixed set of papers, chosen by
+stated rules, each read and summarised in the same way. This section explains how.</p>
 <p><span class="paper-label">Where the papers came from.</span> I started from a list of 96 papers about harnesses,
 published on arXiv between February and November 2026 and gathered from <a href="https://www.dair.ai/" target="_blank" rel="noopener noreferrer">DAIR.AI</a>'s weekly paper roundups.</p>
 <p><span class="paper-label">What was kept.</span> A paper was kept when the harness is its main subject and it teaches
@@ -1804,8 +1804,8 @@ a paper that was kept. Figure 8 shows the numbers.</p>
 <div class="flow-box"><span class="flow-num">96</span> papers about harnesses from 2026 (DAIR.AI's weekly paper roundups, February to November)</div>
 <div class="flow-arrow" aria-hidden="true"></div>
 <div class="flow-split"><div class="flow-box is-out"><span class="flow-num">46</span> left out<ul><li><strong>22</strong> Its idea is covered by an included paper:</li><li><strong>12</strong> The harness is only a side topic.</li><li><strong>12</strong> Applies a harness to one narrow area, without a general lesson.</li></ul></div>
-<div class="flow-box is-in"><span class="flow-num">50</span> included<ul><li><strong>7</strong> already discussed in Chapter 1</li><li><strong>43</strong> more</li></ul></div></div>
-<figcaption><strong>Figure 8.</strong> How the 50 papers in Chapters 3 to 11 were chosen.</figcaption>
+<div class="flow-box is-in"><span class="flow-num">50</span> included<ul><li><strong>7</strong> already discussed in Section 1</li><li><strong>43</strong> more</li></ul></div></div>
+<figcaption><strong>Figure 8.</strong> How the 50 papers in Sections 3 to 11 were chosen.</figcaption>
 </figure>
 <p><span class="paper-label">What was taken from each paper.</span> Each paper was read from its full text
 (abstract, method, main results and limitations) and written up in the same form. Each write-up gives the problem, what
@@ -1871,8 +1871,8 @@ each paper gives them.</p>
 <tr><td><a href="https://arxiv.org/abs/2610.13075" target="_blank" rel="noopener noreferrer">LongHarness: Advancing Agentic Reasoning over 100M-Token Corpora via Stateful Evidence Management</a></td><td>Its idea is covered by an included paper: <a href="#p-2606-02373">Harness-1</a>, <a href="#p-2611-10463">LongCapHarness</a></td></tr>
 <tr><td><a href="https://arxiv.org/abs/2609.35738" target="_blank" rel="noopener noreferrer">Harness Learning Enables Generalizable Test-Time Adaptation</a></td><td>Its idea is covered by an included paper: <a href="#p-2608-02276">Harness-R1</a></td></tr>
 </tbody></table></div></details>
-<p class="up-next"><a href="#chapter-3"><span>Up next</span> Chapter 3 starts with four papers that describe what a harness is, using the same words as Chapter 1.</a></p>
-<h2 id="chapter-3" class="chapter" data-toc-label="3. The big picture: what a harness is"><span class="chapter-num">Chapter 3</span> The big picture: what a harness is<a class="heading-anchor" href="#chapter-3" aria-label="Link to this section"></a></h2>
+<p class="up-next"><a href="#chapter-3"><span>Up next</span> Section 3 starts with four papers that describe what a harness is, using the same words as Section 1.</a></p>
+<h2 id="chapter-3" class="chapter" data-toc-label="3. The big picture: what a harness is"><span class="chapter-num">Section 3</span> The big picture: what a harness is<a class="heading-anchor" href="#chapter-3" aria-label="Link to this section"></a></h2>
 <p>Four papers that treat the harness as a subject of its own. Two are framing papers with no experiments; two build small harnesses and test them.</p>
 <p class="builds-on">Builds on <a href="#1-three-words-model-harness-agent">Part 1 (model, harness, agent)</a>, <a href="#14-what-a-harness-looks-like-in-files">Part 14 (a harness in files)</a></p>
 <h3 id="p-2605-26112" class="paper" data-toc-label="From Model Scaling to System Scaling">From Model Scaling to System Scaling: Scaling the Harness in Agentic AI<a class="heading-anchor" href="#p-2605-26112" aria-label="Link to this section"></a></h3>
@@ -1935,9 +1935,9 @@ each paper gives them.</p>
 <p><span class="paper-label">Limits.</span> No limitations section. Evidence comes from two benchmarks and one model family, and ACE learned from only 10% of tasks.</p>
 <p><span class="paper-label">Takeaway.</span> An expressive loop with prompting reproduced memory and self-improvement behaviour that specialised harnesses were built for, at lower cost.</p>
 <h3 id="chapter-3-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-3-together" aria-label="Link to this section"></a></h3>
-<p>These papers share the picture from Chapter 1: an agent is a model plus a harness, and the harness can be described in parts. They name the parts a little differently (memory, context, skill routing and verification in one paper; interface, mechanisms and multi-agent scaling in another). The two papers with experiments point the same way: a small harness can go far. JAZ, little more than the loop itself, matched or beat specialised memory and self-improvement systems on its two benchmarks. With the Live-SWE harness on SWE-bench Verified, a 2.9k-token plain-language version scored 73.0, against 67.0 for the 60.1k-token code version and 77.0 when the same text was a plain prompt. Both used few models and benchmarks, so read them as a direction to explore.</p>
-<p class="up-next"><a href="#chapter-4"><span>Up next</span> Chapter 4 asks how much the harness changes results, and how to measure that.</a></p>
-<h2 id="chapter-4" class="chapter" data-toc-label="4. Does the harness matter? Measuring it"><span class="chapter-num">Chapter 4</span> Does the harness matter? Measuring it<a class="heading-anchor" href="#chapter-4" aria-label="Link to this section"></a></h2>
+<p>These papers share the picture from Section 1: an agent is a model plus a harness, and the harness can be described in parts. They name the parts a little differently (memory, context, skill routing and verification in one paper; interface, mechanisms and multi-agent scaling in another). The two papers with experiments point the same way: a small harness can go far. JAZ, little more than the loop itself, matched or beat specialised memory and self-improvement systems on its two benchmarks. With the Live-SWE harness on SWE-bench Verified, a 2.9k-token plain-language version scored 73.0, against 67.0 for the 60.1k-token code version and 77.0 when the same text was a plain prompt. Both used few models and benchmarks, so read them as a direction to explore.</p>
+<p class="up-next"><a href="#chapter-4"><span>Up next</span> Section 4 asks how much the harness changes results, and how to measure that.</a></p>
+<h2 id="chapter-4" class="chapter" data-toc-label="4. Does the harness matter? Measuring it"><span class="chapter-num">Section 4</span> Does the harness matter? Measuring it<a class="heading-anchor" href="#chapter-4" aria-label="Link to this section"></a></h2>
 <p>Seven papers that measure what a harness changes.</p>
 <p class="builds-on">Builds on <a href="#15-does-the-harness-matter">Part 15 (does the harness matter)</a>, <a href="#16-why-the-same-task-runs-differently-each-time">Part 16 (run-to-run differences)</a>, <a href="#20-what-is-still-unknown">Part 20 (open questions)</a></p>
 <h3 id="p-2610-04433" class="paper" data-toc-label="What Does a Harness Buy? Tokens, Mostly">What Does a Harness Buy? Tokens, Mostly<a class="heading-anchor" href="#p-2610-04433" aria-label="Link to this section"></a></h3>
@@ -2054,8 +2054,8 @@ each paper gives them.</p>
 <p><span class="paper-label">Takeaway.</span> In these datasets, a small graph of tool-call types carried enough structure to monitor runs.</p>
 <h3 id="chapter-4-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-4-together" aria-label="Link to this section"></a></h3>
 <p>Three findings repeat. First, success changes less than people expect: in <em>What Does a Harness Buy?</em>, a harness swap and a plain rerun each changed 13% of the 45 hardest tasks at the median. Second, cost changes a lot: up to 3 to 4 times for the same model and tasks in that study, and 41% less per task when Writer changed only the loop. Third, the best harness depends on the model. A stricter prompt helped one model and hurt another, and in the controlled study no part (planning, tool set, history rule) was a win everywhere. The other papers offer measures beyond a single pass rate: counting useful feedback, labelling where a failure started, and building a map of behaviour from many runs. Most of these studies use few runs or few tasks, which their authors state.</p>
-<p class="up-next"><a href="#chapter-5"><span>Up next</span> If the harness matters, which parts matter? Chapter 5 starts with what the model reads on every call.</a></p>
-<h2 id="chapter-5" class="chapter" data-toc-label="5. What the model reads: tools, search and history"><span class="chapter-num">Chapter 5</span> What the model reads: tools, search and history<a class="heading-anchor" href="#chapter-5" aria-label="Link to this section"></a></h2>
+<p class="up-next"><a href="#chapter-5"><span>Up next</span> If the harness matters, which parts matter? Section 5 starts with what the model reads on every call.</a></p>
+<h2 id="chapter-5" class="chapter" data-toc-label="5. What the model reads: tools, search and history"><span class="chapter-num">Section 5</span> What the model reads: tools, search and history<a class="heading-anchor" href="#chapter-5" aria-label="Link to this section"></a></h2>
 <p>Seven papers on the inputs to each call: which tools the model has, how results reach it, and how the history is kept.</p>
 <p class="builds-on">Builds on <a href="#4-what-the-model-reads-on-every-call">Part 4 (what the model reads)</a>, <a href="#6-tools-built-in-tools-and-mcp-tools">Part 6 (tools)</a>, <a href="#8-managing-the-history">Part 8 (history)</a>, <a href="#9-the-prompt-cache-why-some-changes-cost-so-much">Part 9 (prompt cache)</a></p>
 <h3 id="p-2605-15184" class="paper" data-toc-label="Is Grep All You Need? How Agent Harnesses Reshape Agentic Search">Is Grep All You Need? How Agent Harnesses Reshape Agentic Search<a class="heading-anchor" href="#p-2605-15184" aria-label="Link to this section"></a></h3>
@@ -2176,8 +2176,8 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Takeaway.</span> The fitted threshold kept success when steps moved to a small model, and isolated accuracy did not predict which model worked.</p>
 <h3 id="chapter-5-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-5-together" aria-label="Link to this section"></a></h3>
 <p>Simple tools do well inside a good harness. Plain grep beat vector search in all ten inline harness-model pairs in one study, and a search harness with only BM25 and grep reached 85% on BrowseComp-Plus. How a result reaches the model matters too: when results went to a file instead of the context, vector search beat grep in five of ten pairs. On history, the papers move away from fixed rules. PRO-LONG keeps everything and lets the agent search it with code, Harness-1 moves bookkeeping into the harness, and AutoCompact trains the model to decide when to compact. Two papers change the tools themselves: Agent S4 writes new interfaces from the agent's own runs, and JevAgentHarness hands routine choices to a small model when it is confident. Several papers report token savings; Part 9 explains why fewer tokens do not always mean a lower bill.</p>
-<p class="up-next"><a href="#chapter-6"><span>Up next</span> Chapter 6 moves from what the model reads to how its work is steered and checked.</a></p>
-<h2 id="chapter-6" class="chapter" data-toc-label="6. Rules, guards and checks"><span class="chapter-num">Chapter 6</span> Rules, guards and checks<a class="heading-anchor" href="#chapter-6" aria-label="Link to this section"></a></h2>
+<p class="up-next"><a href="#chapter-6"><span>Up next</span> Section 6 moves from what the model reads to how its work is steered and checked.</a></p>
+<h2 id="chapter-6" class="chapter" data-toc-label="6. Rules, guards and checks"><span class="chapter-num">Section 6</span> Rules, guards and checks<a class="heading-anchor" href="#chapter-6" aria-label="Link to this section"></a></h2>
 <p>Five papers on the parts that steer and check the agent: rules files, verification, and checks before an action runs.</p>
 <p class="builds-on">Builds on <a href="#7-instructions-and-project-rule-files">Part 7 (instructions)</a>, <a href="#10-guards-permissions-and-the-sandbox">Part 10 (guards)</a>, <a href="#11-guides-and-sensors-steering-and-checking">Part 11 (guides and sensors)</a></p>
 <h3 id="p-2608-11727" class="paper" data-toc-label="Harness-IF">Harness-IF: Evaluating Instruction Following Across Instruction Surfaces in Coding Agents<a class="heading-anchor" href="#p-2608-11727" aria-label="Link to this section"></a></h3>
@@ -2258,8 +2258,8 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Takeaway.</span> Much of the Airline gain came from executable checks, so a rule-based check may be a cheaper first guard than a model judge.</p>
 <h3 id="chapter-6-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-6-together" aria-label="Link to this section"></a></h3>
 <p>Checks paid off most when they were independent and grounded in evidence. Among 17 verification designs, a separate critic with its own context gave the best gain for its cost. A verifier with VeriHarness's workspace access but without its protocol or skills recovered only about half of its gain. In Mid-Harness, a strong verifier raised Pass@1 from 50.00% to 68.03%, while the 9B model checking its own candidates reached 54.76% at best. In the Decision Gate tests on Airline, plain code checks did much of the work. On rules, Harness-IF shows that an overall rule-following score can hide a gap of 3.6 to 7.4 points on rules that go against a model's habits. In its small pilot, system prompts, project files and user instructions ranked ahead of tool and skill descriptions.</p>
-<p class="up-next"><a href="#chapter-7"><span>Up next</span> Chapter 7 looks at jobs too long for one session, where these checks run many times.</a></p>
-<h2 id="chapter-7" class="chapter" data-toc-label="7. Long jobs"><span class="chapter-num">Chapter 7</span> Long jobs<a class="heading-anchor" href="#chapter-7" aria-label="Link to this section"></a></h2>
+<p class="up-next"><a href="#chapter-7"><span>Up next</span> Section 7 looks at jobs too long for one session, where these checks run many times.</a></p>
+<h2 id="chapter-7" class="chapter" data-toc-label="7. Long jobs"><span class="chapter-num">Section 7</span> Long jobs<a class="heading-anchor" href="#chapter-7" aria-label="Link to this section"></a></h2>
 <p>Two papers on agents that work for a long time.</p>
 <p class="builds-on">Builds on <a href="#13-long-jobs-across-many-sessions">Part 13 (long jobs)</a></p>
 <h3 id="p-2609-01481" class="paper" data-toc-label="Harness-of-Harness">Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement<a class="heading-anchor" href="#p-2609-01481" aria-label="Link to this section"></a></h3>
@@ -2295,9 +2295,9 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Takeaway.</span> Gains were largest where baseline harnesses scored low, so per-component agents look most useful for repository-wide changes.</p>
 <h3 id="chapter-7-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-7-together" aria-label="Link to this section"></a></h3>
 <p>Harness-of-Harness wraps an existing harness and leaves its loop alone. It carries a plan and test evidence from one loop to the next; with Codex and GPT-5.5 on GameCraft-Bench, that beat giving the same agent more passes (71.52 against 58.24 after three). HERMES takes a different route: it replaces the harness with an agent for each part of the repository and wakes only the parts a task touches. It reports its largest gains where the baseline harness scored lowest, and its authors list added cost and latency as limits.</p>
-<p class="up-next"><a href="#chapter-8"><span>Up next</span> Chapter 8 lets the harness change itself between runs.</a></p>
-<h2 id="chapter-8" class="chapter" data-toc-label="8. Harnesses that improve themselves"><span class="chapter-num">Chapter 8</span> Harnesses that improve themselves<a class="heading-anchor" href="#chapter-8" aria-label="Link to this section"></a></h2>
-<p>Twelve papers from the area Part 18 calls the fastest-growing: a model, or a search, edits the harness and keeps what helps. Read Chapter 9 before trusting any single gain.</p>
+<p class="up-next"><a href="#chapter-8"><span>Up next</span> Section 8 lets the harness change itself between runs.</a></p>
+<h2 id="chapter-8" class="chapter" data-toc-label="8. Harnesses that improve themselves"><span class="chapter-num">Section 8</span> Harnesses that improve themselves<a class="heading-anchor" href="#chapter-8" aria-label="Link to this section"></a></h2>
+<p>Twelve papers from the area Part 18 calls the fastest-growing: a model, or a search, edits the harness and keeps what helps. Read Section 9 before trusting any single gain.</p>
 <p class="builds-on">Builds on <a href="#18-harnesses-that-improve-themselves">Part 18 (self-improving harnesses)</a></p>
 <h3 id="p-2603-03329" class="paper" data-toc-label="AutoHarness">AutoHarness: improving LLM agents by automatically synthesizing a code harness<a class="heading-anchor" href="#p-2603-03329" aria-label="Link to this section"></a></h3>
 <p class="paper-meta"><a href="https://arxiv.org/abs/2603.03329" target="_blank" rel="noopener noreferrer"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv 2603.03329</a> &middot; Feb 2026 &middot; No code released</p>
@@ -2489,9 +2489,9 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Takeaway.</span> A code map organised by behavior gave a coding agent better edit locations at a lower token cost than exploring the repository directly.</p>
 <h3 id="chapter-8-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-8-together" aria-label="Link to this section"></a></h3>
 <p>The papers differ in who edits the harness and what may change, but most share one pattern: run the agent, read what went wrong, change the harness, and keep the change only if a check passes. Harness Handbook instead helps an agent find where to edit, and Prime Agent applies changes without an acceptance check. The check varies: regression tests (Self-Harness), predictions checked in the next round (AHE), statistics over repeated runs (ParetoSaddler), or a build check (Exo). Where papers report which parts mattered, tools, the code around tool calls and memory carried more of the gain than the system prompt (AHE), and guard and recovery hooks carried most of Harness-R1's gain. Several papers aim at cost: SoL-Pi and HarnessMM cut tokens, and Exo cut cost when work repeated. Two cautions come from the papers themselves: Meta-Harness searched and scored on the same 89 tasks, and in Prime Agent a saved skill gamed the measured objective.</p>
-<p class="up-next"><a href="#chapter-9"><span>Up next</span> Chapter 9 shows how to tell a real gain from a lucky one.</a></p>
-<h2 id="chapter-9" class="chapter" data-toc-label="9. Warnings: how to judge a self-improving harness"><span class="chapter-num">Chapter 9</span> Warnings: how to judge a self-improving harness<a class="heading-anchor" href="#chapter-9" aria-label="Link to this section"></a></h2>
-<p>Five papers that test the claims in Chapter 8. The first of them is the source of the warning at the end of Part 18.</p>
+<p class="up-next"><a href="#chapter-9"><span>Up next</span> Section 9 shows how to tell a real gain from a lucky one.</a></p>
+<h2 id="chapter-9" class="chapter" data-toc-label="9. Warnings: how to judge a self-improving harness"><span class="chapter-num">Section 9</span> Warnings: how to judge a self-improving harness<a class="heading-anchor" href="#chapter-9" aria-label="Link to this section"></a></h2>
+<p>Five papers that test the claims in Section 8. The first of them is the source of the warning at the end of Part 18.</p>
 <p class="builds-on">Builds on <a href="#16-why-the-same-task-runs-differently-each-time">Part 16 (run-to-run differences)</a>, <a href="#18-harnesses-that-improve-themselves">Part 18 (self-improving harnesses)</a></p>
 <h3 id="p-2607-12227" class="paper" data-toc-label="Rethinking the Evaluation of Harness Evolution for Agents">Rethinking the Evaluation of Harness Evolution for Agents<a class="heading-anchor" href="#p-2607-12227" aria-label="Link to this section"></a></h3>
 <p class="paper-meta"><a href="https://arxiv.org/abs/2607.12227" target="_blank" rel="noopener noreferrer"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv 2607.12227</a> &middot; Jul 2026 &middot; <a href="https://github.com/rethinking-harness-evolution" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a> &middot; <a href="#18-harnesses-that-improve-themselves">Also in Part 18</a></p>
@@ -2574,8 +2574,8 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Takeaway.</span> A shared prompt or workspace overwrote earlier rules, and similarity retrieval could not separate near-identical queries that need opposite workflows.</p>
 <h3 id="chapter-9-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-9-together" aria-label="Link to this section"></a></h3>
 <p>Together they give a checklist for reading any harness-evolution result. Compare it with simply letting the agent try each task several times at the same budget: on Terminal-Bench 2.1, that beat harness evolution. Look at unseen tasks: an evolved harness scored the same as its starting point on 34 held-out tasks, and RRSI traded a lower score on its search tasks for more gain on unseen benchmarks. Ask whether a kept change is really better: on average, 45.59% of the updates a greedy gate accepted were worse, against 2.78% under TRUST. And re-test old tasks: edits to a shared prompt or workspace overwrote earlier learning, and Harness Continual Learning cut forgetting by testing each update on hidden earlier examples.</p>
-<p class="up-next"><a href="#chapter-10"><span>Up next</span> Chapter 10 stops treating the model as fixed and trains it together with the harness.</a></p>
-<h2 id="chapter-10" class="chapter" data-toc-label="10. Training the model together with its harness"><span class="chapter-num">Chapter 10</span> Training the model together with its harness<a class="heading-anchor" href="#chapter-10" aria-label="Link to this section"></a></h2>
+<p class="up-next"><a href="#chapter-10"><span>Up next</span> Section 10 stops treating the model as fixed and trains it together with the harness.</a></p>
+<h2 id="chapter-10" class="chapter" data-toc-label="10. Training the model together with its harness"><span class="chapter-num">Section 10</span> Training the model together with its harness<a class="heading-anchor" href="#chapter-10" aria-label="Link to this section"></a></h2>
 <p>Most papers so far keep the model fixed and change the harness. These six train the model too, inside or around its harness. Part 18 mentions the first one.</p>
 <p class="builds-on">Builds on <a href="#14-what-a-harness-looks-like-in-files">Part 14 (a harness in files)</a>, <a href="#18-harnesses-that-improve-themselves">Part 18 (self-improving harnesses)</a></p>
 <h3 id="p-2611-28298" class="paper" data-toc-label="Language model harnesses can be Compositional Generalizers">Language model harnesses can be Compositional Generalizers<a class="heading-anchor" href="#p-2611-28298" aria-label="Link to this section"></a></h3>
@@ -2675,8 +2675,8 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Takeaway.</span> In these three domains, recurring procedures moved into weights more easily than domain knowledge.</p>
 <h3 id="chapter-10-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-10-together" aria-label="Link to this section"></a></h3>
 <p>Training and harness design affect each other. Keeping context outside the prompt let short-task training carry over to longer tasks. Training can carry over between harnesses: in OpenForge RL, a model trained only on ZeroClaw still improved on the unseen OpenClaw and Codex harnesses. In Harness Scaling, training across 18 varied harnesses transferred better to held-out harnesses than training in one, and the choice of harnesses mattered more than their number. Training can also take over harness work. Harness-Zero moved an evolved harness's behaviour into the weights of a 9B model, while the student in Harness-Aware Distillation fell from 63.4% to 40.3% when its harness was removed. Self-HPO found that harness edits and training together gained more than the sum of each alone.</p>
-<p class="up-next"><a href="#chapter-11"><span>Up next</span> Chapter 11 takes the same ideas beyond coding agents.</a></p>
-<h2 id="chapter-11" class="chapter" data-toc-label="11. Beyond coding"><span class="chapter-num">Chapter 11</span> Beyond coding<a class="heading-anchor" href="#chapter-11" aria-label="Link to this section"></a></h2>
+<p class="up-next"><a href="#chapter-11"><span>Up next</span> Section 11 takes the same ideas beyond coding agents.</a></p>
+<h2 id="chapter-11" class="chapter" data-toc-label="11. Beyond coding"><span class="chapter-num">Section 11</span> Beyond coding<a class="heading-anchor" href="#chapter-11" aria-label="Link to this section"></a></h2>
 <p>Two papers that apply the same ideas outside coding agents.</p>
 <p class="builds-on">Builds on <a href="#4-what-the-model-reads-on-every-call">Part 4 (what the model reads)</a>, <a href="#18-harnesses-that-improve-themselves">Part 18 (self-improving harnesses)</a></p>
 <h3 id="p-2610-42141" class="paper" data-toc-label="RoboArchitect">RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory<a class="heading-anchor" href="#p-2610-42141" aria-label="Link to this section"></a></h3>
@@ -2712,11 +2712,11 @@ introduce precision errors.cross_turn_hint
 <p><span class="paper-label">Limits.</span> The paper has no limitations section. It covers stationary environments only.</p>
 <p><span class="paper-label">Takeaway.</span> In these tests, reshaping what the agent reads cut cost and helped pass rate without changing the harness.</p>
 <h3 id="chapter-11-together" class="together">What these papers show together<a class="heading-anchor" href="#chapter-11-together" aria-label="Link to this section"></a></h3>
-<p>RoboArchitect applies harness search to robots: code written from failure traces moved frozen policies past their fine-tuned versions in some simulated settings. EnvOpt changes the environment and leaves the harness alone, and cut cost by 48% on average across five benchmarks. EnvOpt extends the lesson of Chapter 5: what the agent reads, and how it is laid out, changes cost and success.</p>
-<p class="up-next"><a href="#chapter-12"><span>Up next</span> Chapter 12 puts all 50 papers in one table for quick lookup.</a></p>
-<h2 id="chapter-12" class="chapter" data-toc-label="12. All 50 papers at a glance"><span class="chapter-num">Chapter 12</span> All 50 papers at a glance<a class="heading-anchor" href="#chapter-12" aria-label="Link to this section"></a></h2>
-<p>One row per paper, in chapter order. Select a name to jump to its write-up.</p>
-<div class="table-wrap is-wide" tabindex="0" role="region" aria-label="Table: all 50 papers"><table class="overview"><thead><tr><th>Paper</th><th>Chapter</th><th>In one line</th><th>Code</th></tr></thead><tbody>
+<p>RoboArchitect applies harness search to robots: code written from failure traces moved frozen policies past their fine-tuned versions in some simulated settings. EnvOpt changes the environment and leaves the harness alone, and cut cost by 48% on average across five benchmarks. EnvOpt extends the lesson of Section 5: what the agent reads, and how it is laid out, changes cost and success.</p>
+<p class="up-next"><a href="#chapter-12"><span>Up next</span> Section 12 puts all 50 papers in one table for quick lookup.</a></p>
+<h2 id="chapter-12" class="chapter" data-toc-label="12. All 50 papers at a glance"><span class="chapter-num">Section 12</span> All 50 papers at a glance<a class="heading-anchor" href="#chapter-12" aria-label="Link to this section"></a></h2>
+<p>One row per paper, in section order. Select a name to jump to its write-up.</p>
+<div class="table-wrap is-wide" tabindex="0" role="region" aria-label="Table: all 50 papers"><table class="overview"><thead><tr><th>Paper</th><th>Section</th><th>In one line</th><th>Code</th></tr></thead><tbody>
 <tr><td><a href="#p-2605-26112">From Model Scaling to System Scaling</a></td><td>3</td><td>A position paper (an argument, with no experiments) saying that agent progress depends on scaling the harness around the model, with a framework, an evaluation agenda and a reference harness.</td><td><a href="https://github.com/SafeRL-Lab/cheetahclaws" target="_blank" rel="noopener noreferrer">yes</a></td></tr>
 <tr><td><a href="#p-2605-18747">Code as Agent Harness</a></td><td>3</td><td>A survey that treats code as the shared medium of an agent harness and sorts the literature into interface, mechanisms and multi-agent scaling.</td><td><a href="https://github.com/YennNing/Awesome-Code-as-Agent-Harness-Papers" target="_blank" rel="noopener noreferrer">yes</a></td></tr>
 <tr><td><a href="#p-2603-25723">Natural-Language Agent Harnesses</a></td><td>3</td><td>Harness rules written as editable natural-language documents and run by a shared runtime gave task scores similar to code harnesses; removing one module at a time showed which parts helped.</td><td><a href="https://github.com/curated-skills/LinguaClaw" target="_blank" rel="noopener noreferrer">yes</a></td></tr>
@@ -2770,9 +2770,9 @@ introduce precision errors.cross_turn_hint
 </tbody></table></div>
 <h2 id="update-log" data-toc-top>Update log<a class="heading-anchor" href="#update-log" aria-label="Link to this section"></a></h2>
 <ul class="update-log">
-<li><strong>November 29, 2026.</strong> Added Chapters 2 to 12: how the papers were chosen, write-ups of 50 papers in
-nine topic chapters, and a table of all 50. These chapters replace the first version's reading list.</li>
-<li><strong>November 29, 2026.</strong> First version: the guide (Chapter 1), 7 figures, and a reading list of 43 papers.</li>
+<li><strong>November 29, 2026.</strong> Added Sections 2 to 12: how the papers were chosen, write-ups of 50 papers in
+nine topic sections, and a table of all 50. These sections replace the first version's reading list.</li>
+<li><strong>November 29, 2026.</strong> First version: the guide (Section 1), 7 figures, and a reading list of 43 papers.</li>
 </ul>
 
         </div>

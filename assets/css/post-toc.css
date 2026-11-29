@@ -80,20 +80,3 @@ html { scroll-padding-top: 84px; scroll-padding-bottom: 48px; }
 .toc-mobile li ol { padding-left: 14px; }
 .toc-mobile li ol a { font-size: 0.84rem; color: #a8a8a8 !important; }
 
-/* big monitors: wider article for figures, code and tables; paragraphs keep a readable width */
-@media (min-width: 1600px) {
-  .content { max-width: 1320px !important; }
-  .post-layout { grid-template-columns: 250px minmax(0, 980px); gap: 56px; max-width: 1286px; }
-  .post-layout .article-container { max-width: 980px; }
-  .post-layout .article-body { font-size: 1.1rem; }
-  .post-layout .article-body > p,
-  .post-layout .article-body > ul,
-  .post-layout .article-body > ol,
-  .post-layout .article-body > h2,
-  .post-layout .article-body > h3,
-  .post-layout .article-body > blockquote,
-  .post-layout .article-body > .share-bar,
-  .post-layout .article-header,
-  .post-layout .living-note { max-width: 780px; }
-  .side-toc li a { font-size: 0.82rem; }
-}
