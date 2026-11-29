@@ -626,6 +626,8 @@
     .hx-svg.is-narrow { max-width: 400px; margin: 0 auto; }
     .overview tr.group th { text-align: left; color: #fbbf24; background: rgba(251, 191, 36, 0.06); font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; }
     .living-note .start-here { margin-bottom: 10px; }
+    .article-body p.guide-update { font: 0.85rem 'Roboto', sans-serif; margin: -8px 0 24px; }
+    .article-body p.guide-update::before { content: "\2192  "; color: #fbbf24; }
   </style>
 
   <title>Harness A to Z: How an Efficient AI Agent Harness Works | Zahidul Haque Alvi</title>
@@ -737,7 +739,7 @@
           <a href="#1-three-words-model-harness-agent">1</a>, <a href="#2-the-agent-loop">2</a>,
           <a href="#4-what-the-model-reads-on-every-call">4</a>, <a href="#9-the-prompt-cache-why-some-changes-cost-so-much">9</a>,
           <a href="#15-does-the-harness-matter">15</a> and <a href="#17-what-makes-a-harness-efficient-a-checklist">17</a>
-          (about 10 minutes), then look up any paper in Section 12.</p>
+          (about 15 minutes), then look up any paper in Section 12.</p>
           <p>This blog is a short course on agent harnesses and a living review of the research on them. It is
           meant to be read in order, in three steps:</p>
           <ol class="course-path">
@@ -1779,7 +1781,7 @@ Full price this call: 50,350 tokens</code></pre>
 <td>A shared measure, like test coverage for tests</td>
 </tr>
 </tbody>
-</table></div>
+</table></div><p class="guide-update"><a href="#chapter-13">Updated with the 50 papers in Section 13.</a></p>
 <hr/>
 <h2 id="21-glossary-from-a-to-z">21. Glossary from A to Z<a aria-label="Link to this section" class="heading-anchor" href="#21-glossary-from-a-to-z"></a></h2>
 <ul>
@@ -2182,7 +2184,7 @@ result = invoke(
 <li>The FSMs have 7 to 43 states and at least 0.997 test fitness, and are 15 to 3,036 times smaller than machines built by RPNI, a standard method that learns a state machine from example runs.</li>
 <li>As context, the FSM beats Agent Workflow Memory at next-step prediction on all eight ground-truth-matched datasets, six of them with a statistically significant gap.</li>
 <li>Per-state features predict task failure with AUROC up to 0.941 on held-out runs (1.0 means every failing run is ranked above every passing one; 0.5 is chance).</li>
-<li>Base rates matter: on SWE-agent 84.3% of runs fail, so flagging every run already scores F1 0.914, slightly above the two-rule monitor&#x27;s 0.904.</li>
+<li>Base rates matter: on SWE-agent 84.3% of runs fail, so flagging every run already scores F1 0.914 (F1 is high only when a monitor catches most failures with few false alarms), slightly above the two-rule monitor&#x27;s 0.904.</li>
 <li>One FSM built from four LLMs&#x27; tau2-bench traces replays each at 1.000 fitness.</li>
 </ul>
 <p><span class="paper-label">Limits.</span> The FSM describes observed traces, not the agent&#x27;s generating process, and activity extraction needs per-dataset knowledge, so the scope is structured tool-call interfaces.</p>
