@@ -256,7 +256,7 @@
       const arrows = paths.map((d) => arrow(s, d, 'loop-head'));
       const big = narrow ? { fs0: 14, fs: 13.5, lh: 18, iconLeft: true } : {};
       const boxes = LOOP.map((lines, i) => box(s, pos[i][0], pos[i][1], bw, bh, lines,
-        { ...big, icon: LOOP_ICONS[i], num: i + 1 }));
+        { ...big, icon: LOOP_ICONS[i], num: i < 4 ? i + 1 : 0 }));
       parts = { boxes, arrows };
       paint();
     });
@@ -664,8 +664,8 @@
       label: 'Another AI or a search method edits the harness, runs it, and keeps what helps; the model stays the same.',
       boxes: [
         { lines: ['Edits the harness', 'another AI', '(or a search method)'], color: COL.blue, icon: 'pencil' },
-        { lines: ['Runs it'], color: COL.amber, icon: 'test-tube' },
-        { lines: ['Keeps what helps'], color: COL.green, icon: 'check-mark-button' },
+        { lines: ['Runs it', 'on a set of tasks'], color: COL.amber, icon: 'test-tube' },
+        { lines: ['Keeps what helps', 'drops what does not'], color: COL.green, icon: 'check-mark-button' },
       ],
       loop: ['The model stays the same'],
     });
