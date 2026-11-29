@@ -14188,3 +14188,7 @@ pre, code { font-family: 'Source Code Pro', monospace; font-weight: normal; font
 .hljs-emphasis { font-style: italic; }
 
 .hljs-strong { font-weight: bold; }
+
+/* wider pages on big monitors */
+@media (min-width: 1400px) { .container-fluid, .content { max-width: 960px; } }
+@media (min-width: 1800px) { .container-fluid, .content { max-width: 1100px; } }

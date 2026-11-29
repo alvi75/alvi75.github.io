@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   <style>
@@ -293,6 +294,8 @@
   <link rel="stylesheet" href="/assets/css/academicons.min.css">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/code-copy.css">
+  <link rel="stylesheet" href="/assets/css/post-toc.css">
+  <link rel="stylesheet" href="/assets/css/share.css">
   <link rel="alternate" type="application/rss+xml" title="Zahidul Haque Alvi — Blog" href="/feed.xml">
   <link rel="canonical" href="/blog/pretraining-t5-for-code.html">
 </head>
@@ -799,6 +802,8 @@ tokenizer = PreTrainedTokenizerFast.from_pretrained("checkpoints/checkpoint-best
   <script src="/assets/js/highlight.pack.js"></script>
   <script>hljs.initHighlightingOnLoad();</script>
   <script src="/assets/js/code-copy.js"></script>
+  <script src="/assets/js/post-toc.js"></script>
+  <script src="/assets/js/share.js"></script>
 
 </body>
 </html>

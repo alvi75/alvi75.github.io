@@ -1,4 +1,4 @@
-// Figures and the side contents list for blog/harness-a-to-z.html.
+// Figures for blog/harness-a-to-z.html.
 // Labels are the words used in the post. Token counts are the post's made-up example (Parts 4 and 9).
 (function () {
   'use strict';
@@ -63,9 +63,9 @@
     const g = svg('g', { class: 'hx-box' }, s);
     const rect = svg('rect', { x, y, width: w, height: h, rx: 6, fill: opts.fill || COL.box,
       stroke: opts.stroke || COL.line, 'stroke-width': 1.3 }, g);
-    const lh = 17;
+    const lh = opts.lh || 17;
     const top = y + (h - lh * lines.length) / 2 + 12;
-    lines.forEach((ln, i) => text(g, x + w / 2, top + i * lh, ln, { anchor: 'middle', size: i ? 12 : 13,
+    lines.forEach((ln, i) => text(g, x + w / 2, top + i * lh, ln, { anchor: 'middle', size: i ? (opts.fs || 12) : (opts.fs0 || 13),
       weight: i ? 400 : 600, fill: i ? COL.text2 : COL.text }));
     return { g, rect };
   }
@@ -81,26 +81,35 @@
   }
 
   // steps through states while the figure is on screen, until the reader takes over
-  function autoplay(fig, count, go, ms, loop) {
+  function autoplay(fig, count, go, ms, loop, bar) {
     const state = { i: 0 };
     if (REDUCED || !('IntersectionObserver' in window)) return state;
     let timer = null;
     let stopped = false;
+    let visible = false;
+    const button = html('button', 'hx-play', bar, 'Pause');
+    button.type = 'button';
     const pause = () => { clearInterval(timer); timer = null; };
-    const stop = () => { stopped = true; pause(); };
-    const tick = () => {
-      if (!loop && state.i >= count - 1) { stop(); return; }
+    const start = () => { if (!stopped && visible && !timer) timer = setInterval(tick, ms); };
+    const stop = () => { stopped = true; pause(); button.textContent = 'Play'; };
+    function tick() {
+      if (!loop && state.i >= count - 1) { stop(); button.textContent = 'Replay'; return; }
       state.i = (state.i + 1) % count;
       go(state.i);
-    };
+    }
+    button.addEventListener('click', () => {
+      if (!stopped) { stop(); return; }
+      if (button.textContent === 'Replay') { state.i = 0; go(0); }
+      stopped = false;
+      button.textContent = 'Pause';
+      start();
+    });
     new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting && !stopped && !timer) timer = setInterval(tick, ms);
-        if (!e.isIntersecting) pause();
+        visible = e.isIntersecting;
+        if (visible) start(); else pause();
       });
     }, { threshold: 0.35 }).observe(fig);
-    fig.addEventListener('pointerdown', stop);
-    fig.addEventListener('keydown', stop);
     state.stop = stop;
     return state;
   }
@@ -132,7 +141,7 @@
         const g = svg('g', { class: 'pv-fade' }, s);
         svg('rect', { x: L.x, y: L.y, width: L.w, height: L.h, rx: 8, fill: L.f, stroke: L.c, 'stroke-width': 1.4 }, g);
         L.lines.forEach((runs, i) => {
-          const t = text(g, L.x + 16, L.y + L.dy + i * 17, '', { size: 12.5 });
+          const t = text(g, L.x + 16, L.y + L.dy + i * (narrow ? 18 : 17), '', { size: narrow ? 13.5 : 12.5 });
           runs.forEach((run, k) => {
             const title = i === 0 && k === 0;
             const span = svg('tspan', { 'font-weight': title ? 700 : 400,
@@ -211,7 +220,8 @@
       const bw = narrow ? 232 : 196;
       const bh = narrow ? 70 : 80;
       const arrows = paths.map((d) => arrow(s, d, 'loop-head'));
-      const boxes = LOOP.map((lines, i) => box(s, pos[i][0], pos[i][1], bw, bh, lines));
+      const big = narrow ? { fs0: 14, fs: 13.5, lh: 18 } : {};
+      const boxes = LOOP.map((lines, i) => box(s, pos[i][0], pos[i][1], bw, bh, lines, big));
       parts = { boxes, arrows };
       paint();
     });
@@ -245,6 +255,7 @@
     node.style.width = (100 * b.tokens) / scale + '%';
     const lab = html('span', 'hx-label', node, b.name);
     V.bindTip(node, tip);
+    node.removeAttribute('tabindex');
     return { node, lab };
   }
 
@@ -262,7 +273,8 @@
     const totals = slot(fig, 'hx-totals');
     fig.classList.add('is-ready');
     V.legend(legend, [
-      { name: 'TOOLS and INSTRUCTIONS + TASK', color: COL.blue, shape: 'bar' },
+      { name: 'TOOLS', color: COL.blue, shape: 'bar' },
+      { name: 'INSTRUCTIONS + TASK', color: COL.blueSoft, shape: 'bar' },
       { name: 'earlier steps, sent again', color: COL.grey, shape: 'bar' },
       { name: 'new this call', color: COL.amber, shape: 'bar' },
     ]);
@@ -292,9 +304,10 @@
     const readNum = html('strong', '', read);
     const exist = html('span', '', totals, 'Text that exists');
     const existNum = html('strong', '', exist);
-    const seg = V.segmented(bar, calls.map((_, i) => `Call ${i + 1}`), 'Call 1', (name) => {
+    html('span', 'hx-seg-label', bar, 'Call');
+    const seg = V.segmented(bar, calls.map((_, i) => String(i + 1)), '1', (name) => {
       if (play.stop) play.stop();
-      show(Number(name.split(' ')[1]) - 1);
+      show(Number(name) - 1);
     }, 'Show the request up to this call');
     function show(k) {
       calls.forEach((c, i) => c.row.classList.toggle('is-off', i > k));
@@ -302,7 +315,7 @@
       existNum.textContent = fmt(calls[k].total);
       setPressed(seg.buttons, k);
     }
-    const play = autoplay(fig, 6, show, 1500, false);
+    const play = autoplay(fig, 6, show, 1500, false, bar);
     show(REDUCED ? 5 : 0);
     if (REDUCED) setPressed(seg.buttons, 5);
     fitLabels(rowsNode);
@@ -354,16 +367,17 @@
 
     responsive(fig, (plot, narrow) => {
       const W = narrow ? 320 : 700;
-      const H = narrow ? 268 : 214;
+      const H = narrow ? 296 : 214;
       const s = canvas(plot, W, H, 'Tool search: the model asks tool_search for a tool, and its description is added at the end of the history.');
+      // on phones the request wraps onto a second row so the labels can stay large
       const L = narrow
-        ? { cat: [10, 24, 300, 70], cols: 20, cell: 10, gap: 4, reqLabel: [10, 122], rowY: 130, rowH: 30, fs: 10,
-          blocks: [[10, 40, 'bash'], [54, 36, 'edit'], [94, 82, 'tool_search'], [180, 66, 'history']], end: [252, 62],
-          toolsLabel: 172, endLabelY: 188, ask: [10, 206, 300, 48] }
-        : { cat: [8, 26, 190, 150], cols: 10, cell: 12, gap: 4, reqLabel: [240, 16], rowY: 26, rowH: 34, fs: 11.5,
-          blocks: [[240, 52, 'bash'], [298, 48, 'edit'], [352, 96, 'tool_search'], [460, 150, 'history']], end: [616, 78],
-          toolsLabel: 76, endLabelY: 76, ask: [240, 112, 454, 52] };
-      text(s, L.cat[0], L.cat[1] - 9, 'The harness knows all 58 tools', { size: 12 });
+        ? { cat: [10, 26, 300, 74], cols: 20, cell: 10, gap: 4, reqLabel: [10, 126], rowY: 134, rowH: 30, fs: 12.5, label: 13,
+          blocks: [[10, 46, 'bash'], [60, 42, 'edit'], [106, 104, 'tool_search'], [10, 150, 'history', 172]],
+          end: [166, 112, 172], toolsAt: [262, 154], endLabel: [278, 220], ask: [10, 236, 300, 54] }
+        : { cat: [8, 26, 190, 150], cols: 10, cell: 12, gap: 4, reqLabel: [240, 16], rowY: 26, rowH: 34, fs: 11.5, label: 12,
+          blocks: [[240, 52, 'bash'], [298, 48, 'edit'], [352, 96, 'tool_search'], [460, 150, 'history']],
+          end: [616, 78, 26], toolsAt: [344, 76], endLabel: [694, 92], ask: [240, 112, 454, 52] };
+      text(s, L.cat[0], L.cat[1] - 9, 'The harness knows all 58 tools', { size: L.label });
       svg('rect', { x: L.cat[0], y: L.cat[1], width: L.cat[2], height: L.cat[3], rx: 6, fill: COL.box, stroke: COL.line }, s);
       const step0 = L.cell + L.gap;
       const gridW = L.cols * step0 - L.gap;
@@ -381,40 +395,41 @@
         { anchor: 'middle', size: L.fs, fill: COL.amber, mono: true });
       targetLabel.classList.add('pv-fade');
 
-      text(s, L.reqLabel[0], L.reqLabel[1], 'The request', { size: 12 });
+      text(s, L.reqLabel[0], L.reqLabel[1], 'The request', { size: L.label });
       let searchBlock = null;
-      L.blocks.forEach(([x, w, name], i) => {
+      L.blocks.forEach(([x, w, name, y = L.rowY], i) => {
         const isHistory = i === 3;
-        const r = svg('rect', { x, y: L.rowY, width: w, height: L.rowH, rx: 4,
+        const r = svg('rect', { x, y, width: w, height: L.rowH, rx: 4,
           fill: isHistory ? '#2c2c2a' : COL.blue, stroke: 'none', 'stroke-width': 2 }, s);
         if (name === 'tool_search') searchBlock = r;
-        text(s, x + w / 2, L.rowY + L.rowH / 2 + 4, name, { anchor: 'middle', size: L.fs,
+        text(s, x + w / 2, y + L.rowH / 2 + 4, name, { anchor: 'middle', size: L.fs,
           fill: isHistory ? COL.text2 : '#0e1a2b', mono: !isHistory, weight: isHistory ? 400 : 600 });
       });
-      const toolsMid = (L.blocks[0][0] + L.blocks[2][0] + L.blocks[2][1]) / 2;
-      text(s, toolsMid, L.toolsLabel, 'TOOLS', { anchor: 'middle', size: 10.5, fill: COL.muted, weight: 600 });
+      text(s, L.toolsAt[0], L.toolsAt[1], 'TOOLS', { anchor: 'middle', size: L.label, fill: COL.muted, weight: 600 });
 
+      const [ex, ew, ey] = L.end;
       const newBlock = svg('g', { class: 'pv-fade' }, s);
-      svg('rect', { x: L.end[0], y: L.rowY, width: L.end[1], height: L.rowH, rx: 4, fill: '#8a6a1a' }, newBlock);
-      text(newBlock, L.end[0] + L.end[1] / 2, L.rowY + L.rowH / 2 + 4, 'web_search',
+      svg('rect', { x: ex, y: ey, width: ew, height: L.rowH, rx: 4, fill: '#8a6a1a' }, newBlock);
+      text(newBlock, ex + ew / 2, ey + L.rowH / 2 + 4, 'web_search',
         { anchor: 'middle', size: L.fs, fill: '#1b1404', mono: true, weight: 600 });
-      const endLabel = text(s, L.end[0] + L.end[1], L.endLabelY + (narrow ? 0 : 16), 'at the end of the history',
-        { anchor: 'end', size: 10.5, fill: COL.amber });
+      const endLabel = text(s, L.endLabel[0], L.endLabel[1], 'at the end of the history',
+        { anchor: 'end', size: L.label - 0.5, fill: COL.amber });
       endLabel.classList.add('pv-fade');
 
-      const mover = svg('rect', { x: L.end[0] + L.end[1] / 2 - L.cell / 2, y: L.rowY + L.rowH / 2 - L.cell / 2,
-        width: L.cell, height: L.cell, rx: 2, fill: COL.amber, class: 'hx-move' }, s);
-      const from = [tx - (L.end[0] + L.end[1] / 2 - L.cell / 2), ty - (L.rowY + L.rowH / 2 - L.cell / 2)];
+      const mx = ex + ew / 2 - L.cell / 2;
+      const my = ey + L.rowH / 2 - L.cell / 2;
+      const mover = svg('rect', { x: mx, y: my, width: L.cell, height: L.cell, rx: 2, fill: COL.amber, class: 'hx-move' }, s);
+      const from = [tx - mx, ty - my];
 
       const ask = svg('g', { class: 'pv-fade' }, s);
       svg('rect', { x: L.ask[0], y: L.ask[1], width: L.ask[2], height: L.ask[3], rx: 6,
         fill: 'rgba(251, 191, 36, 0.08)', stroke: 'rgba(251, 191, 36, 0.35)' }, ask);
-      text(ask, L.ask[0] + 12, L.ask[1] + 20, 'model asks:', { size: 11.5, fill: COL.muted });
-      const askText = text(ask, L.ask[0] + 12, L.ask[1] + 38, '', { size: narrow ? 11 : 12.5, fill: COL.text, mono: true });
+      text(ask, L.ask[0] + 12, L.ask[1] + 20, 'model asks:', { size: L.label - 0.5, fill: COL.muted });
+      const askText = text(ask, L.ask[0] + 12, L.ask[1] + 40, '', { size: 12.5, fill: COL.text, mono: true });
       parts = { target, targetLabel, ask, askText, endLabel, searchBlock, mover, from, newBlock };
       paint(false);
     });
-    const play = autoplay(fig, 4, (i) => { step = i; paint(true); }, 2400, true);
+    const play = autoplay(fig, 4, (i) => { step = i; paint(true); }, 2400, true, bar);
   }
 
   /* Figure 5: the prompt cache, call by call (Part 9) */
@@ -526,7 +541,7 @@
       html('strong', '', b, fmt(Math.round(data.bill)));
       fitLabels(rowsNode);
     }
-    const play = autoplay(fig, SCENARIOS.length, (i) => show(i, true), 5200, true);
+    const play = autoplay(fig, SCENARIOS.length, (i) => show(i, true), 5200, true, bar);
     show(0, false);
     window.addEventListener('resize', () => fitLabels(rowsNode));
     return () => current;
@@ -537,7 +552,7 @@
   function flowLoop(fig, spec) {
     responsive(fig, (plot, narrow) => {
       const W = narrow ? 320 : 700;
-      const H = narrow ? (spec.loop ? 396 : 370) : 204;
+      const H = narrow ? (spec.loop ? 402 : 370) : 204;
       const id = `${fig.id}-head`;
       const s = canvas(plot, W, H, spec.label, id, COL.muted);
       const pos = narrow ? [[60, 8], [60, 126], [60, 244]] : [[8, 14], [252, 14], [496, 14]];
@@ -564,42 +579,18 @@
         }
       }
       (spec.arrowLabels || []).forEach((lab, i) => {
-        if (narrow) text(s, 192, i ? 232 : 114, lab, { size: 11, fill: COL.muted });
+        if (narrow) text(s, 190, i ? 232 : 114, lab, { size: 13, fill: COL.muted });
         else text(s, i ? 470 : 226, 54, lab, { anchor: 'middle', size: 11, fill: COL.muted });
       });
-      spec.boxes.forEach((b, i) => box(s, pos[i][0], pos[i][1], bw, bh, b.lines, { stroke: b.color }));
+      const big = narrow ? { fs0: 14, fs: 13.5, lh: 19 } : {};
+      spec.boxes.forEach((b, i) => box(s, pos[i][0], pos[i][1], bw, bh, b.lines, { stroke: b.color, ...big }));
       if (spec.loop) {
         const ly = narrow ? 362 : 172;
         const lx = narrow ? 160 : 350;
-        text(s, lx, ly, spec.loop[0], { anchor: 'middle', size: 12.5, weight: 600, fill: COL.text });
-        if (spec.loop[1]) text(s, lx, ly + 18, spec.loop[1], { anchor: 'middle', size: 11.5, fill: COL.text2 });
+        text(s, lx, ly, spec.loop[0], { anchor: 'middle', size: narrow ? 14 : 12.5, weight: 600, fill: COL.text });
+        if (spec.loop[1]) text(s, lx, ly + (narrow ? 20 : 18), spec.loop[1], { anchor: 'middle', size: narrow ? 13 : 11.5, fill: COL.text2 });
       }
     });
-  }
-
-  /* side contents list with the current section marked */
-
-  function sideToc() {
-    const list = document.getElementById('side-toc-list');
-    if (!list) return;
-    const heads = Array.from(document.querySelectorAll('.article-body h2[id]')).filter((h) => h.id !== 'contents');
-    const links = heads.map((h) => {
-      const a = html('a', '', html('li', '', list), h.textContent.trim());
-      a.href = `#${h.id}`;
-      return a;
-    });
-    let queued = false;
-    const mark = () => {
-      queued = false;
-      const line = window.innerHeight * 0.3;
-      let cur = -1;
-      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < line) cur = i; });
-      links.forEach((a, i) => a.classList.toggle('is-current', i === cur));
-    };
-    window.addEventListener('scroll', () => {
-      if (!queued) { queued = true; requestAnimationFrame(mark); }
-    }, { passive: true });
-    mark();
   }
 
   const run = (id, fn, arg) => {
@@ -634,7 +625,6 @@
       ],
       loop: ['The model stays the same'],
     });
-    sideToc();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -1,0 +1,21 @@
+/* Share links for blog posts (assets/js/share.js). */
+.share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; font-family: 'Roboto', sans-serif; }
+.article-body > .share-bar { margin: 48px 0 8px; padding-top: 20px; border-top: 1px solid rgba(251, 191, 36, 0.15); }
+.share-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #898781; margin-right: 2px; }
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background: transparent;
+  color: #c3c2b7 !important;
+  font: 500 0.78rem 'Roboto', sans-serif;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.share-btn:hover { border-color: #fbbf24; color: #fbbf24 !important; }
+.share-btn:focus-visible { outline: 2px solid #fbbf24; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .share-btn { transition: none; } }
